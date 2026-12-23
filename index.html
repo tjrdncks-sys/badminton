@@ -2446,7 +2446,7 @@ function readInput() {
   aimX = joyIn.x;
 }
 
-﻿// ===== 온라인 대전 =====
+// ===== 온라인 대전 =====
 // 방을 만든 쪽(host)이 경기를 계산해 초당 30번 상황을 보내고, 들어온 쪽(guest)은 조작을 보내고 받은 상황을 0.1초 안팎 늦게 이어 그린다.
 // guest 화면은 코트를 180도 돌려 본다. 그래서 어느 쪽이든 '나'는 P0이고 아래쪽 코트에 있다.
 const NET_V = 1, ROOM = 'bd3d-v' + NET_V + '-', PEER_JS = 'https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js';
@@ -2575,7 +2575,7 @@ function netMsg(L, m) {
   if (L !== net.link || !m || typeof m !== 'object') return; net.seen = nowS();
   try {
     if (m.t === 's') { if (net.guest) netTake(m); } else if (m.t === 'i') { if (net.host) netInput(m); } else if (m.t === 'ev') { if (net.guest) net.evq.push(m); }
-    else if (m.t === 'pg') netFast({ t: 'pp', c: m.c }); else if (m.t === 'pp') { net.rtt = net.rtt ? lerp(net.rtt, nowS() - m.c, 0.3) : nowS() - m.c; $('ping').textContent = '연결 ' + Math.max(1, Math.round(net.rtt * 1000)) + 'ms'; $('ping').className = net.rtt > 0.2 ? 'bad' : ''; }
+    else if (m.t === 'pg') netFast({ t: 'pp', c: m.c }); else if (m.t === 'pp') { net.rtt = net.rtt ? lerp(net.rtt, nowS() - m.c, 0.3) : nowS() - m.c; $('ping').textContent = (L.relay ? '중계 ' : '연결 ') + Math.max(1, Math.round(net.rtt * 1000)) + 'ms'; $('ping').className = net.rtt > 0.2 ? 'bad' : ''; }
     else if (m.t === 'hi') netBegin(false, m); else if (m.t === 'no') netEnd(m.w === 'full' ? '이미 두 명이 하고 있는 방이에요.' : '서로 게임 버전이 달라요. 두 사람 모두 새 버전으로 다시 열어 주세요.');
     else if (m.t === 'cfg') { if (net.host) Object.assign(P2.c, { autoMove: !!m.am, autoShot: !!m.as }); else netSpd(m.sp); net.cel = CEL[m.cel] ? m.cel : 1; }
     else if (m.t === 'serve') { if (net.host && state === 'serve' && server === P2 && SPEC[m.k] && (m.k === 'sserve' || m.k === 'lserve')) { P2.c.aimX = -num(m.a, 1); doServe(m.k); } }
@@ -2629,8 +2629,8 @@ function netBegin(host) {   // 처음 이어졌을 때와 끊겼다 다시 이�
   netCfg(); netHold('link', 0); if (net.hold.peer) netHold('peer', 0); if (first) netUI('done', '이어졌어요! 곧 시작해요.');
 }
 function netEnd(text) {
-  const was = net.on, L = net.link, P = net.peer; clearTimeout(net.timer); if (L && text !== '상대가 나갔어요.') L.send({ t: 'bye' }); setTimeout(() => { if (L) L.close(); if (P) P.destroy(); }, 300);
-  Object.assign(net, { on: false, host: false, guest: false, play: false, link: null, peer: null, joining: false, wait: false, hold: {}, again: {}, goT: 0, code: '' });
+  const was = net.on, L = net.link, P = net.peer, R = net.relay; clearTimeout(net.timer); clearTimeout(net.timer2); if (L && text !== '상대가 나갔어요.') L.send({ t: 'bye' }); setTimeout(() => { if (L) L.close(); if (R) R.close(); if (P) P.destroy(); }, 300);
+  Object.assign(net, { on: false, host: false, guest: false, play: false, link: null, peer: null, relay: null, run: null, dial: null, back: null, via: false, joining: false, wait: false, hold: {}, again: {}, goT: 0, code: '' });
   humans = [P0]; P2.isHuman = false; P2.c = null; P2.name = '상대 A'; P3.name = '상대 B'; document.body.classList.remove('online', 'guest'); $('hold').classList.add('hide'); $('ping').textContent = '';
   if (was) { cineOff(); score = [0, 0]; servingTeam = 0; gameOver = false; pointWinner = -1; teams[0].court = { R: P0, L: P1 }; teams[1].court = { R: P2, L: P3 }; setupServe(); state = 'menu'; started = paused = false; $('over').classList.add('hide'); $('net').classList.add('hide'); openMenu(false); $('menuNote').textContent = text || ''; }
   else netUI('pick', text || '');
@@ -2647,7 +2647,7 @@ function netAgainUI() {
   if (A.me && A.peer && net.host && state === 'over') startGame();
 }
 
-// ----- 방 · 연결: 처음에 서로를 찾을 때만 PeerJS의 무료 서버를 쓰고, 그 뒤로는 두 기기가 직접 주고받는다 -----
+// ----- 방 · 연결: 처음에 서로를 찾을 때만 PeerJS의 무료 서버를 쓰고, 그 뒤로는 되도록 두 기기가 직접 주고받는다 -----
 const loadPeer = () => window.Peer ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = PEER_JS; s.onload = () => window.Peer ? ok() : no(); s.onerror = no; document.head.append(s); });
 const newPeer = id => { const o = { debug: 0, config: { iceServers: ICE } }; return id ? new Peer(id, o) : new Peer(o); };
 function peerLink(conn, ready, fail) {   // 순서대로 꼭 가는 통로 하나와, 늦으면 버리는 빠른 통로 하나
@@ -2660,34 +2660,73 @@ function peerLink(conn, ready, fail) {   // 순서대로 꼭 가는 통로 하�
   conn.on('data', m => netMsg(L, m)); const end = () => { if (L.open) netDrop(L); else if (fail) fail(); }; conn.on('close', end); conn.on('error', end); return L;
 }
 const NET_ERR = { 'browser-incompatible': '이 브라우저는 온라인 대전을 지원하지 않아요.', network: '연결 서버에 닿지 못했어요. 인터넷 연결을 확인하거나, 이 주소에서 온라인 연결이 막혀 있지 않은지 봐 주세요.' };
-async function netOpen(code) {   // 방 만들기
-  netUI('busy', '방을 만드는 중…'); const run = net.run = {}; try { await loadPeer(); } catch (e) { if (run === net.run) netUI('pick', NET_ERR.network); return; } if (run !== net.run) return;
-  net.code = code || String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000); const P = net.peer = newPeer(ROOM + net.code);
-  let opened = false, fails = 0; const back = () => { if (P === net.peer && !P.destroyed && P.disconnected && !document.hidden) P.reconnect(); }; net.back = back;
-  P.on('open', () => { opened = true; fails = 0; if (P === net.peer && !net.on) netUI('room', '친구가 들어오기를 기다리고 있어요…'); if (parent !== window) parent.postMessage('bd3d-room', '*'); });
-  P.on('connection', conn => { const md = conn.metadata || {}, tok = String(md.k); peerLink(conn, L => {
-    const no = w => { L.send({ t: 'no', w }); setTimeout(L.close, 800); }; if (P !== net.peer) return L.close();
-    if (md.v !== NET_V) return no('ver'); if (net.on && (tok !== net.tok || !net.host)) return no('full');
-    const old = net.link; net.tok = tok; net.link = L; net.seen = nowS(); if (old && old !== L) old.close(); netBegin(true);
-  }); });
-  P.on('disconnected', () => { if (P === net.peer && !net.on) $('netStat').textContent = '인터넷에 다시 연결하는 중…'; setTimeout(back, 2000); });   // 카톡에 다녀오는 사이 끊겨도 방 번호는 그대로
-  P.on('error', e => { if (P !== net.peer || net.on) return; if (e.type === 'unavailable-id') { P.destroy(); if (code) netEnd('이미 쓰고 있는 방 번호예요.'); else netOpen(); return; } if (!P.open && !(opened && ++fails < 20)) netEnd(NET_ERR[e.type] || NET_ERR.network); });
+// ----- 중계: 공유기나 통신사 때문에 두 기기를 직접 잇지 못할 때, 같은 말을 작은 중계 서버를 거쳐 주고받는다 -----
+const RELAY = 'wss://badminton-relay.tjrdncks.workers.dev/v1/';
+function relayOpen(as, on) {   // 서버가 하는 말은 !로 시작하고, 나머지는 상대가 보낸 말이다
+  const ws = new WebSocket(RELAY + net.code + '?as=' + as + '&k=' + net.key + '&v=' + NET_V), beat = setInterval(() => R.say('ping'), 25000);
+  const R = { L: null, say(t) { if (ws.readyState === 1) ws.send(t); }, close() { ws.close(); }, link() {
+    const L = R.L = { relay: true, send(m) { if (R.L === L) R.say(JSON.stringify(m)); }, fast(m) { if (ws.bufferedAmount < 4000) L.send(m); }, close() { if (R.L !== L) return; R.L = null; if (as === 'host') R.say('!kick'); else ws.close(); } }; return L;
+  }, gone() { const L = R.L; R.L = null; if (L) netDrop(L); } };
+  ws.onmessage = e => { const d = String(e.data); if (d === 'pong') return; if (d[0] === '!') return on.sys(d.slice(1).split(' '), R); let m; try { m = JSON.parse(d); } catch (er) { return; } if (R.L) netMsg(R.L, m); };
+  ws.onclose = e => { clearInterval(beat); R.gone(); on.end(e.code); }; return R;
+}
+function hostTake(L, tok, v) {   // 들어온 사람을 맞는다. 직접 통로와 중계 가운데 어느 쪽을 쓸지는 들어온 쪽이 정한다
+  const no = w => { L.send({ t: 'no', w }); setTimeout(L.close, 800); };
+  if (v !== NET_V) return no('ver'); if (net.on && (tok !== net.tok || !net.host)) return no('full'); if (net.on && net.via && !L.relay) return L.close();
+  const old = net.link; net.tok = tok; net.via = !!L.relay; net.link = L; net.seen = nowS(); if (old && old !== L) old.close(); netBegin(true);
+}
+async function netOpen(code) {   // 방 만들기: 직접 잇는 길과 중계, 두 곳에 같은 번호로 방을 연다
+  netUI('busy', '방을 만드는 중…'); const run = net.run = {}; net.via = false; net.code = code || String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000);
+  let P = null, dir = 0, rel = 0, shown = false, late = false, fails = 0, wait = 2000, timer = 0, err = 'network'; const mine = () => run === net.run && !!net.code;   // 0 여는 중, 1 열림, -1 안 됨
+  const taken = () => { if (P) P.destroy(); if (code) netEnd('이미 쓰고 있는 방 번호예요.'); else { if (net.relay) net.relay.close(); netOpen(); } };
+  const room = () => {
+    if (!mine() || net.on) return; if (dir > 0 || (rel > 0 && (dir < 0 || late))) { netUI('room', '친구가 들어오기를 기다리고 있어요…'); if (!shown && parent !== window) parent.postMessage('bd3d-room', '*'); shown = true; }
+    else if (!shown && dir < 0 && rel < 0) netEnd(NET_ERR[err] || NET_ERR.network);
+  };
+  const relay = () => {
+    clearTimeout(timer); timer = 0; if (!mine()) return;
+    net.relay = relayOpen('host', {
+      sys(w, R) { if (w[0] === 'ok') { rel = 1; wait = 2000; if (!shown) room(); } else if (w[0] === 'go') hostTake(R.link(), w[1], +w[2]); else if (w[0] === 'gone') R.gone(); },
+      end(c) { if (!mine()) return; rel = -1; if (c === 4009) { if (!shown) taken(); return; } room(); timer = setTimeout(relay, wait); wait = Math.min(wait * 2, 20000); },
+    });
+  };
+  relay(); setTimeout(() => { late = true; if (!shown) room(); }, 5000);
+  const back = net.back = () => { if (!mine() || document.hidden) return; if (timer) relay(); if (P && P === net.peer && !P.destroyed && P.disconnected) P.reconnect(); };
+  try { await loadPeer(); } catch (e) { if (mine()) { dir = -1; room(); } return; } if (!mine()) return;
+  P = net.peer = newPeer(ROOM + net.code);
+  P.on('open', () => { dir = 1; fails = 0; if (P === net.peer) room(); });
+  P.on('connection', conn => { const md = conn.metadata || {}; peerLink(conn, L => { if (P !== net.peer) return L.close(); hostTake(L, String(md.k), md.v); }); });
+  P.on('disconnected', () => { if (P === net.peer && !net.on && rel < 1) $('netStat').textContent = '인터넷에 다시 연결하는 중…'; setTimeout(back, 2000); });   // 카톡에 다녀오는 사이 끊겨도 방 번호는 그대로
+  P.on('error', e => { if (P !== net.peer || net.on) return; err = e.type; if (e.type === 'unavailable-id') { if (!shown) taken(); return; } if (P.open) return; if (dir < 1) { dir = -1; room(); } else if (++fails >= 20 && rel < 1) netEnd(NET_ERR.network); });
 }
 async function netJoin(code, link) {   // 방 번호나 초대 링크로 들어가기
   code = String(code).replace(/\D/g, ''); if (code.length !== 6) { netUI('pick', '방 번호는 숫자 6자리예요.'); return; }
-  netUI('busy', '방을 찾는 중…'); const run = net.run = {}; try { await loadPeer(); } catch (e) { if (run === net.run) netUI('pick', NET_ERR.network); return; } if (run !== net.run) return;
-  net.code = code; net.until = link ? nowS() + 150 : 0; net.late = 0; netDial();
+  netUI('busy', '방을 찾는 중…'); const run = net.run = {}; await Promise.race([loadPeer().catch(() => {}), new Promise(ok => setTimeout(ok, 6000))]); if (run !== net.run) return;
+  net.code = code; net.via = false; net.until = link ? nowS() + 150 : 0; net.late = 0; netDial();
 }
-function netDial() {   // 들어가기와 다시 잇기
-  let P = net.peer; net.joining = true; net.tries = nowS(); clearTimeout(net.timer);
+function netDial() {   // 들어가기와 다시 잇기: 먼저 직접 이어 보고, 4초 안에 안 되면 중계로 잇는다
+  let P = net.peer, W = null, D = '', R = ''; const id = net.dial = {}, live = () => id === net.dial && !net.link; net.joining = true; net.tries = nowS(); clearTimeout(net.timer); clearTimeout(net.timer2);
+  const stop = () => { clearTimeout(net.timer); clearTimeout(net.timer2); net.dial = null; net.joining = false; };
   const bad = (text, away) => {
-    clearTimeout(net.timer); net.joining = false; net.tries = nowS(); if (net.on) return; if (!away || nowS() > net.until) return netEnd(text);
+    if (!live()) return; stop(); net.tries = nowS(); if (W) W.close(); if (net.on) return; if (!away || nowS() > net.until) return netEnd(text);
     $('netStat').textContent = '친구가 게임 화면으로 돌아오기를 기다리고 있어요…'; const run = net.run, old = net.peer; net.peer = null; if (old) old.destroy(); setTimeout(() => { if (run && run === net.run && !net.on) netDial(); }, 2500);   // 링크를 보낸 친구가 아직 다른 앱에 있을 때
   };
-  net.timer = setTimeout(() => { if (net.joining) bad('방은 찾았지만 직접 연결하지 못했어요. 방을 만든 친구가 게임 화면을 켜 두었는지 확인하고, 그래도 안 되면 두 사람 모두 와이파이로 바꿔 보세요.', ++net.late < 3); }, net.on ? 9000 : net.until ? 12000 : 18000);
-  const dial = () => { const conn = P.connect(ROOM + net.code, { reliable: true, serialization: 'json', metadata: { v: NET_V, k: net.key } }); peerLink(conn, L => { if (P !== net.peer || net.link) return L.close(); clearTimeout(net.timer); net.joining = false; net.link = L; net.seen = nowS(); }, () => {}); };
-  if (P && !P.destroyed && P.open) return dial(); if (P) P.destroy(); P = net.peer = newPeer(); P.on('open', () => { if (P === net.peer && net.joining) dial(); });
-  P.on('error', e => { if (P !== net.peer || net.link) return; if (e.type === 'peer-unavailable') bad(net.until ? '친구의 방이 닫혔어요. 새 초대 링크를 받아 주세요.' : '그 번호의 방이 없어요. 번호가 맞는지, 방을 만든 친구가 게임 화면을 켜 두었는지 확인해 주세요.', true); else bad(NET_ERR[e.type] || NET_ERR.network); });
+  const lost = () => { if (!D || !R) return; if (D === 'none' || R === 'none') bad(net.until ? '친구의 방이 닫혔어요. 새 초대 링크를 받아 주세요.' : '그 번호의 방이 없어요. 번호가 맞는지, 방을 만든 친구가 게임 화면을 켜 두었는지 확인해 주세요.', true); else bad(NET_ERR[D] || NET_ERR.network); };
+  const take = L => { stop(); net.link = L; net.via = !!L.relay; net.seen = nowS(); if (L.relay) { net.relay = W; if (net.peer) net.peer.destroy(); net.peer = null; } else if (W) W.close(); };
+  const relay = () => {
+    if (W || !live()) return; if (!net.on && !D) $('netStat').textContent = '직접 이어지지 않아서 중계로 잇는 중…';
+    W = relayOpen('guest', {
+      sys(w, r) { if (w[0] !== 'ok') return; if (!live()) return r.close(); take(r.link()); r.say('!go'); },
+      end(c) { if (!live()) return; if (c === 4003 && !net.on) { stop(); return netEnd('이미 두 명이 하고 있는 방이에요.'); } R = c === 4004 ? 'none' : 'net'; lost(); },
+    });
+  };
+  const miss = why => { if (!live()) return; D = why; if (R) lost(); else relay(); };
+  net.timer = setTimeout(() => bad('방은 찾았지만 이어지지 않았어요. 두 사람 모두 게임을 새로 열고, 방을 다시 만들어 보세요. 앱이라면 새 버전인지도 확인해 주세요.', ++net.late < 3), net.on ? 9000 : net.until ? 12000 : 18000);
+  if (net.via || !window.Peer) return miss(net.via ? 'none' : 'network');   // 한 번 중계로 이었으면 계속 중계로
+  net.timer2 = setTimeout(relay, 4000);
+  const dial = () => { const conn = P.connect(ROOM + net.code, { reliable: true, serialization: 'json', metadata: { v: NET_V, k: net.key } }); peerLink(conn, L => { if (P !== net.peer || !live()) return L.close(); take(L); }, () => { if (P === net.peer) relay(); }); };
+  if (P && !P.destroyed && P.open) return dial(); if (P) P.destroy(); P = net.peer = newPeer(); P.on('open', () => { if (P === net.peer && live()) dial(); });
+  P.on('error', e => { if (P === net.peer) miss(e.type === 'peer-unavailable' ? 'none' : e.type); });
 }
 function netUI(step, text) {
   $('netPick').style.display = step === 'pick' ? '' : 'none'; $('netRoom').style.display = step === 'room' ? '' : 'none'; $('netStat').textContent = text || '';
