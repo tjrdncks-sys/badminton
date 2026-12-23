@@ -6,18 +6,38 @@ const ORIGIN = /^(https:\/\/tjrdncks-sys\.github\.io|file:\/\/|null|http:\/\/(lo
 
 export default {
   async fetch(req, env) {
-    const m = /^\/v1\/(\d{6})$/.exec(new URL(req.url).pathname);
+    const path = new URL(req.url).pathname, from = req.headers.get('Origin') || '';
+    if (path === '/v1/ice') return ORIGIN.test(from) ? ice(env, from) : new Response('forbidden', { status: 403 });
+    const m = /^\/v1\/(\d{6})$/.exec(path);
     if (!m) return new Response('badminton relay');
     if (req.headers.get('Upgrade') !== 'websocket') return new Response('websocket only', { status: 426 });
-    if (!ORIGIN.test(req.headers.get('Origin') || '')) return new Response('forbidden', { status: 403 });
+    if (!ORIGIN.test(from)) return new Response('forbidden', { status: 403 });
     return env.ROOM.get(env.ROOM.idFromName(m[1])).fetch(req);
   },
 };
+
+// 빠른 중계(Cloudflare TURN) 이용권: 3시간짜리를 하루 500장까지만 내준다. 키는 Workers의 비밀 값(Secret)으로만 넣는다.
+async function ice(env, from) {
+  let list = [];
+  try {
+    if (env.TURN_KEY_ID && env.TURN_KEY_API_TOKEN && await env.ROOM.get(env.ROOM.idFromName('meter')).ticket()) {
+      const r = await fetch('https://rtc.live.cloudflare.com/v1/turn/keys/' + env.TURN_KEY_ID.trim() + '/credentials/generate-ice-servers', {
+        method: 'POST', headers: { Authorization: 'Bearer ' + env.TURN_KEY_API_TOKEN.trim(), 'Content-Type': 'application/json' }, body: JSON.stringify({ ttl: 10800 }) });
+      if (r.ok) list = (await r.json()).iceServers.filter(x => x.credential).map(x => ({ ...x, urls: x.urls.filter(u => /:3478\?transport=udp$|:443\?transport=tcp$/.test(u)) }));
+      else console.log('turn', r.status);
+    }
+  } catch (e) { console.log('turn', String(e)); }
+  return Response.json({ iceServers: list }, { headers: { 'Access-Control-Allow-Origin': from, Vary: 'Origin', 'Cache-Control': 'no-store' } });
+}
 
 export class Room extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));   // 기다리는 동안에는 잠들어 있는다
+  }
+  async ticket() {
+    const day = new Date().toISOString().slice(0, 10), u = await this.ctx.storage.get('use'), n = u && u.day === day ? u.n : 0;
+    if (n >= 500) return false; await this.ctx.storage.put('use', { day, n: n + 1 }); return true;
   }
   who(role) { return this.ctx.getWebSockets(role).find(w => w.readyState === 1 && !w.deserializeAttachment().old); }
   end(ws, code) { ws.serializeAttachment({ ...ws.deserializeAttachment(), old: true }); try { ws.close(code); } catch (e) {} }
