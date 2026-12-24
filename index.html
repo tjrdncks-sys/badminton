@@ -235,12 +235,12 @@ body:has(.overlay:not(.hide)) :is(#joyZone,#joy,#shots,#servePanel,#hud,#ping,#p
       <li><b>캐릭터</b>: 경기를 시작하기 전에 뛰는 선수들의 캐릭터를 골라요. 사람 4명과 동물 6마리가 있고, 능력은 모두 같아요. 온라인 대전에서는 나와 파트너의 캐릭터를 고르면 상대 화면에도 그대로 보여요. 빈 곳을 옆으로 끌면 돌려 볼 수 있어요.</li>
       <li><b>단식</b>: 파트너 없이 1:1로 붙어요. 양옆이 좁아져서 <b>어둡게 칠한 줄 사이는 아웃</b>이고, 서브는 맨 뒤 줄까지 넣을 수 있어요. 혼자 다 뛰어야 하니 길게와 짧게로 상대를 흔들고, 급할 때 대시를 쓰세요.</li>
       <li>버튼은 3개예요. 공 높이와 위치에 맞는 구질이 자동으로 나가고, 버튼 아래 작은 글씨로 미리 보여요.</li>
-      <li><b>강하게</b>: 높은 공은 네트 앞에서도 스매시, 중간 공은 드라이브, 네트 앞에 살짝 뜬 공은 푸시. 스매시를 받을 때도 낮고 빠른 드라이브로 맞받아쳐요. 못 넘길 만큼 낮은 공은 걷어 올립니다.</li>
+      <li><b>강하게</b>: 높은 공은 스매시, 중간 공은 드라이브, 네트 앞에 뜬 공은 푸시(아주 높으면 스매시). 스매시를 받을 때도 낮고 빠른 드라이브로 맞받아쳐요. 못 넘길 만큼 낮은 공은 걷어 올립니다.</li>
       <li><b>길게</b>: 상대 코트 뒤쪽 끝까지 보내는 클리어.</li>
       <li><b>짧게</b>: 네트 앞에 떨어뜨리는 드롭이나 헤어핀. 높은 공에서 옆으로 끝까지 조준하면 커트.</li>
       <li><b>방향 정하기</b>: 스윙 버튼을 누른 채 왼쪽이나 오른쪽으로 밀면 그쪽으로 쳐요. 그냥 누르면 알아서 노리는데, 스매시는 직선이나 두 사람 사이가 기본이에요.</li>
       <li>대각 스매시는 받아치면 내 앞 직선이 비어요. 상대가 <b>직선 드라이브</b>로 노리니 확실히 비었을 때만 쓰세요. 반대로 상대의 대각 스매시는 <b>강하게</b>로 받아치면 직선으로 나가요.</li>
-      <li>상대가 네트 앞에 붙어 있을 때 헤어핀을 놓으면 <b>무조건</b> 바로 푸시를 맞아요. 나도 네트 앞에 붙어 있으면 상대 헤어핀을 <b>강하게</b>로 바로 내리칠 수 있어요. 그럴 땐 <b>길게</b> 넘기고, 앞이 비었을 때 짧게 놓으세요. 상대 헤어핀이 뜨면 <b>강하게</b>로 푸시, 머리 위로 높이 뜨면 스매시!</li>
+      <li>상대가 네트 앞에 붙어 있을 때 헤어핀을 놓으면 <b>무조건</b> 바로 푸시를 맞아요. 나도 네트 앞에 붙어 있으면 상대 헤어핀을 <b>강하게</b>로 바로 내리칠 수 있어요. 그럴 땐 <b>길게</b> 넘기고, 앞이 비었을 때 짧게 놓으세요. 상대 헤어핀이 뜨면 <b>강하게</b>로 푸시, 라켓을 높이 뻗어야 닿을 만큼 뜨면 스매시!</li>
       <li>스매시 세기는 움직임에 따라 달라요. 앞으로 들어가며 치거나 자리 잡고 기다렸다 치면 <b>강스매시</b>, 뒤로 물러나며 치면 약해져요.</li>
       <li><b>400 km/h</b>가 넘는 스매시가 터지면 잠깐 슬로모션이 돼요. 점수가 나면 클로즈업과 리플레이가 나오고, 화면을 누르면 건너뛰어요.</li>
       <li>우리 팀이 득점하면 <b>세리머니</b>를 버튼으로 골라요(키보드 1~6). 고른 동작은 다음 득점에도 이어져요.</li>
@@ -396,8 +396,9 @@ const driveV = (y, dNet) => lineV(y, dNet) || (y >= DRV_Y ? (svRet ? [24, 20, 17
 const DRV_Y = 0.35, NET_KILL = 2.0;
 const NEAR = 0.06;   // 네트에 이보다 가까이서는 라켓이 네트에 걸려 칠 수 없다 (m)
 const hardIn = () => !isServeFlight && !!lastShot && !!SHOTS[lastShot].hard;
-// 네트 앞이라도 머리 위로 뜬 공은 푸시가 아니라 스매시로 내리꽂는다
-const netSmash = (y, dNet) => !rushed && y >= 1.95 && dNet < NET_KILL && flatOK('smash', y, dNet, SM[0] * 1.15);
+// 네트 앞에서는 머리 위로 높이 뜬 공만 스매시, 그보다 낮으면 푸시로 내리친다 (푸시로 못 넘기는 자리와 제자리 점프 중에는 스매시)
+const NET_SM_Y = 2.6;
+const netSmash = (y, dNet) => !rushed && y >= 1.95 && dNet < NET_KILL && (y >= NET_SM_Y || !flatOK('push', y, dNet) || !!plan && !!plan.hitter && hopping(plan.hitter)) && flatOK('smash', y, dNet, SM[0] * 1.15);
 function groupShot(g, zone, dNet, y, aim) {
   const def = hardIn() && zone !== 'over', smashed = def && lastShot === 'smash';
   if (rushed && dNet < 2.8 && g !== 'long') return g === 'power' && driveV(y, dNet) ? 'drive' : 'block';
@@ -1406,7 +1407,7 @@ function availableShots(zone, dNet, y) {
   if (rushed && dNet < 2.8) return ['block'].concat(zone !== 'over' ? ['under'] : [], driveV(y, dNet) ? ['drive'] : []);
   if (netSmash(y, dNet)) return ['smash'].concat(flatOK('push', y, dNet) ? ['push'] : []);
   if (hot(y, dNet) && (zone !== 'over' || dNet < NET_KILL)) return ['push'].concat(zone !== 'over' && !netMan && driveV(y, dNet) ? ['drive'] : []);
-  if (zone === 'over') return dNet < NET_KILL ? (flatOK('push', y, dNet) ? ['push'] : []).concat('clear', 'drop') : ['smash', 'clear', 'drop', 'cut'];
+  if (zone === 'over') return dNet < NET_KILL ? (flatOK('push', y, dNet) ? ['push'] : ['clear', 'drop']) : ['smash', 'clear', 'drop', 'cut'];
   if (hardIn() && dNet > 1.6) return ['under', 'block'].concat(driveV(y, dNet) ? ['drive'] : []);
   if (zone === 'low') return (dNet < 3.0 ? ['under', 'hairpin'] : ['under']).concat(dNet > 1.6 && driveV(y, dNet) ? ['drive'] : []);
   if (svRet) return ['under', 'hairpin'].concat(driveV(y, dNet) ? ['drive'] : []);
