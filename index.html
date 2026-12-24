@@ -99,7 +99,7 @@ body.cel #cel{opacity:1;visibility:visible}
 #mate b,#dash b{font-size:16px;line-height:1.25}#mate span,#dash span{font-size:12px;font-weight:700}
 #mate:active{transform:scale(.96)}#mate.dim{opacity:.45}#mate.on{outline:4px solid var(--gold);outline-offset:-4px}
 #dash{--p:100%;height:54px;padding:0 2px;border:none;border-radius:12px;color:#241300;background:linear-gradient(#ffb04a,#f08a1c);box-shadow:0 3px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);touch-action:none;transition:transform .08s,opacity .15s;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap}
-#dash:active{transform:scale(.95)}#dash.dim{opacity:.45}
+#dash:active{transform:scale(.95)}#dash.dim{opacity:.45}#dash.now{background:linear-gradient(#fff08a,#ffc21c);outline:3px solid #fff;outline-offset:-3px}
 #dash.cd{color:#fff;background:linear-gradient(to top,#8a5214 var(--p),#3a3f4a var(--p))}#dash.cd b{font-size:20px;font-variant-numeric:tabular-nums}#dash.cd span{display:none}
 #dash.ok{animation:dashok .45s ease-out}@keyframes dashok{0%{box-shadow:0 0 0 0 rgba(255,190,90,.95)}100%{box-shadow:0 0 0 16px rgba(255,190,90,0)}}
 .say{position:fixed;left:0;top:0;padding:4px 11px;border-radius:13px;background:#fff;color:#10223a;font-size:15px;font-weight:900;white-space:nowrap;pointer-events:none;opacity:0;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.4)}
@@ -252,6 +252,7 @@ body:has(.overlay:not(.hide)) :is(#joyZone,#joy,#shots,#servePanel,#hud,#ping,#p
       <li>미리 눌러 둬도 되고, 조금 늦게 눌러도 공이 팔 닿는 곳에 있으면 맞습니다. 다른 버튼을 누르면 바뀝니다.</li>
       <li><b>네가 쳐!</b>: 내 공을 파트너에게 맡겨요. 상대가 칠 차례에 누르면 다음 공을 미리 맡겨 둬요. 파트너 공일 때는 <b>내가 칠게!</b>로 바뀌어 내가 가로챌 수 있어요. 버튼이 흐리면 지금은 닿지 않는 공이에요.</li>
       <li><b>대시</b>: 점프하면서 순간적으로 튀어나가요. 내 공이면 칠 자리로 바로 뛰어들고, 파트너 공이라도 닿으면 가로채요. 칠 공이 없을 때는 스틱을 민 쪽으로 뛰어요. 한 번 쓰면 버튼에 남은 시간이 보이고, 랠리가 시작될 때마다 다시 차요. 몸을 던진 뒤 발밑 원이 붉은 동안에는 <b>절반 거리</b>만 뛰어요. 앞으로 뛰어들며 치면 강스매시가 돼요.</li>
+      <li><b>제자리 점프</b>: 멈춰 선 채 발밑 원과 공 칠 자리의 원이 겹쳐 있으면 대시 버튼이 <b>점프</b>로 바뀌어요. 이때 뛰어올라 떠 있는 동안 스매시를 치면 <b>400 km/h가 넘는 강타</b>가 나가요. 버튼에 <b>지금 강타!</b>가 뜰 때 누르세요. 너무 일찍 뛰면 공이 오기 전에 내려와요. 쿨타임은 대시와 같이 써요.</li>
       <li>왼쪽 스틱은 원 밖을 눌러도 돼요. 누른 자리로 스틱이 따라와요.</li>
       <li>자동 이동: 조이스틱 좌우로도 조준할 수 있어요.</li>
       <li>직접 이동: 조이스틱 = 이동. 파트너 공이라도 내가 더 가까이 가면 내가 칩니다. 조준은 버튼을 밀어서 합니다.</li>
@@ -1442,7 +1443,7 @@ const WD = {
 const W1 = Object.assign({}, WD, { midOver: { smash: 62, drop: 20, cut: 12, clear: 6 }, rear: { smash: 26, drop: 26, cut: 14, clear: 34 }, def: { drive: 18, block: 50, under: 32 }, defG: { drive: 26, block: 26, under: 48 }, flat: { drive: 44, block: 26, under: 30 },
   ret: { push: 14, hairpin: 46, drive: 4, under: 36 }, retLow: { hairpin: 52, drive: 4, under: 44 }, net2: { hairpin: 34, drive: 4, under: 62 }, net: { hairpin: 58, drive: 2, under: 40 }, mid: { drive: 36, push: 4, under: 60 }, third: { drive: 24, under: 58, hairpin: 18 }, thirdLow: { under: 76, hairpin: 24 }, flat3: { smash: 44, drop: 26, cut: 12, clear: 18 } });
 function cpuChoose(p, zone, dNet, av) {
-  const W = one ? W1 : WD; let w;
+  const W = one ? W1 : WD; if (hopping(p) && av.includes('smash')) return 'smash'; let w;
   const guarded = netGuarded(p.team, shut.x), smart = Math.random() < p.prof.net || (readsSoft(p.team) && !!SOFT[lastShot]);
   if (rushed && dNet < 2.8) w = W.rush;
   else if (av[0] === 'push') w = W.push;
@@ -1772,7 +1773,7 @@ function execHit(p, shot) {
   const tx = tg.x + randn() * prof.sigma * fine * mk; let tz = tg.z + randn() * prof.sigma * 0.8 * fine * mk;
   const spec = Object.assign({}, SPEC[shot]);
   if (shot === 'smash') spec.v = SM[0] + clamp(from.y - 2.0, 0, 0.85) * SM[1];
-  const pw = shot === 'smash' ? smashPower(p) : null; if (pw) spec.v *= pw.k;
+  const pw = shot === 'smash' ? smashPower(p) : null; if (pw) spec.v *= pw.k; const v0 = spec.v, boost = pw && hopping(p); if (boost) { spec.v = rand(HOP.v[0], HOP.v[1]); pw.tag = 'strong'; pw.note = '제자리 점프'; }
   // 뜬 공일수록 푸시가 빨라진다
   if (shot === 'push') spec.v = (from.y > 1.95 ? [44, 38, 32, 26] : from.y > 1.7 ? [36, 31, 26, 22] : [30, 26, 22]).find(v => flatOK('push', from.y, Math.abs(from.z), v)) || spec.v;
   if (shot === 'drive') spec.v = driveV(from.y, Math.abs(from.z)) || spec.v;
@@ -1780,7 +1781,7 @@ function execHit(p, shot) {
   if (shot === 'hairpin') spec.margin = HP[0] + Math.abs(randn()) * prof.sigma * HP[1] + clamp(1.4 - from.y, 0, 1) * HP[2] + (p.isHuman ? clamp(soft[p.team] - 1, 0, 3) * 0.12 : 0);   // 짧게만 이어 놓으면 읽혀서 뜬다
   if (ret) { spec.angs = RET_ANGS; spec.margin = RET_M[0] + Math.abs(randn()) * prof.sigma * RET_M[1]; }   // 서브 리시브는 네트에서 떨어져 치니 낮게 깔아 보낼 수 있다
   if (netLift) { const a = liftAngle(p, from, tx, tz); if (a) { spec.angs = [a]; if (a >= 60) tz *= 0.88; } }
-  let sol = computeShot(from, tx, tz, spec);
+  let sol = computeShot(from, tx, tz, spec); if (boost && sol.speed < spec.v) sol = computeShot(from, clamp(from.x, -2.6, 2.6), tz, spec); if (boost && sol.speed < spec.v) { spec.v = v0; sol = computeShot(from, tx, tz, spec); }
   // 비스듬히 치면 못 넘기는 공은 정면으로 (느린 가짜 드라이브 방지)
   if ((shot === 'push' || shot === 'drive') && sol.speed < spec.v) sol = computeShot(from, clamp(from.x, -2.6, 2.6), tz, spec);
   if (shot === 'push') for (const v of [26, 22, 18, 14, 11]) { if (sol.speed >= spec.v) break; spec.v = v; sol = computeShot(from, clamp(from.x, -2.6, 2.6), -side(p.team) * 3.6, spec); }
@@ -2073,12 +2074,26 @@ function dashSpot(p) {   // 대시하면 칠 수 있는 자리 가운데 가장 
   }
   return b;
 }
+// 제자리 점프는 거리가 0인 대시로 다룬다. 온라인에서도 같은 길로 전해진다
+const HOP = { dur: 0.6, up: 0.55, touch: 0.83, still: 1.5, v: [113, 118] };   // 떠 있는 시간, 높이, 두 원(0.48 + 0.35)이 겹치는 거리, 멈춘 것으로 보는 빠르기(자동 이동은 걸으며 맞춰 온다), 강타의 초속
+const hopping = p => !!p.dash && p.dash.D === 0;
+function hopReady(p) {   // 멈춰 서 있고, 내 원과 공 칠 자리의 원이 겹쳐 있는가
+  const pl = plan; return state === 'rally' && !!pl && !pl.done && pl.hitter === p && !pl.leave && !pl.out && !pl.kill && !(p.rec > 0) && p.ms < HOP.still && Math.hypot(pl.pt.x - p.x, pl.pt.z - p.z) < HOP.touch;
+}
+function hopGo(p) {
+  const pl = plan; let b = null, bs = -9;   // 떠 있는 동안 머리 위에서 맞힐 수 있는 가장 높은 곳
+  for (const q of pl.samples) { const d = Math.hypot(q.x - p.x, q.z - p.z), k = q.y - 0.3 * d; if (q.t > rallyT + 0.17 && q.t < rallyT + HOP.dur - 0.06 && q.y >= 2 && q.y < 2.82 && d < 1 && k > bs) { b = q; bs = k; } }
+  if (b) Object.assign(pl, { t: b.t, pt: b, react: 0, shot: null, lastD: null }); else if (pl.t > rallyT + HOP.dur) dashTell(p, '조금 일찍 뛰었어요');
+  pl.called = true; p.tx = p.x; p.tz = p.z; p.vx = p.vz = 0; p.delay = 0; p.hop = 0; p.swing = null;
+  p.dash = { t: 0, dur: HOP.dur, D: 0, x: 0, z: 0 }; p.dashCd = DASH.cd; dashFx(p); net.ev('dash', p.id, p.dash); return true;
+}
 function dashGo(p, jx, jy) {
   if (state !== 'rally' || p.dash || p.dashCd > 0) return false;
   const w = p.swing, pl = plan, s = side(p.team), far = dashFar(p), mine = pl && pl.hitter === p; if (w && !w.hit && w.t < w.imp) return false;   // 라켓이 공을 맞히기 직전
   if (w && w.act === 'dive' && w.t < ACT.dive.hold) { dashTell(p, '아직 일어나는 중이에요'); return false; }
   const ours = pl && !pl.done && pl.team === p.team && !pl.leave && !pl.out, stick = Math.hypot(jx, jy) > 0.35; let c = null, gx, gz;
   if (ours && mine && (pl.kill || pl.swung || pl.acted)) return false;   // 이미 치려는 참이다
+  if (hopReady(p) && !(stick && !dashAuto(p))) return hopGo(p);
   if (ours && !pl.swung && !pl.acted && (mine || !isServeFlight)) { c = dashSpot(p); if (c && !mine && !c.ok) c = null; }
   if (c) {
     [gx, gz] = clampSide(p.team, c.q.x - s * 0.3, c.q.z + s * 0.25); const dx = gx - p.x, dz = gz - p.z, d = Math.hypot(dx, dz);
@@ -2103,7 +2118,7 @@ function dashStep(p, dt) {   // 처음이 가장 빠르고, 내려앉으며 멈�
 function dashFx(p) {   // 박차고 나가는 순간의 소리·먼지·글자
   sndSwish(p.x, 0.42); if (sndOn()) { sndTone('sine', 170, 62, 0.42, 0.12, p.x); sndNoise('highpass', 2600, 0.8, 0.12, 0.05, p.x); }
   if (S.gfx) for (let i = 0; i < 6; i++) spawn(puffTex, false, 0xe8f4ee, p.x + rand(-0.15, 0.15), 0.08, p.z + rand(-0.15, 0.15), 0.12, rand(0.35, 0.55), 0.45, 0.55, -p.dash.x * rand(0.6, 1.8) + rand(-0.4, 0.4), rand(0.2, 0.7), -p.dash.z * rand(0.6, 1.8) + rand(-0.4, 0.4));
-  callout('점프 대시!', p.team, p.name);
+  callout(hopping(p) ? '점프!' : '점프 대시!', p.team, p.name);
 }
 function dashTrail(p, rdt) {   // 뛰는 동안 몸을 따라 남는 빛
   if (!p.dash || !S.gfx) { p.dashG = 0; return; } p.dashG = (p.dashG || 0) - rdt; if (p.dashG > 0) return; p.dashG = 0.022;
@@ -2427,7 +2442,7 @@ function drawPlayer(p, rdt) {
   let [hl, kl] = step(0), [hr, kr] = step(Math.PI);
   let lean = 0.1 + 0.32 * low + 0.12 * run, twist = 0, up = 0;
   let ax = 0.55, ay = -0.1, az = 0.16, ae = 1.35, lx = 0.5, ly = 0, le = 1.25, lz = -0.3, wr = 0.25, cp = null;
-  p.leap = lerp(p.leap || 0, p.dash ? 1 : 0, Math.min(1, rdt * (p.dash ? 32 : 10))); const hop2 = p.dash ? (u => DASH.up * (0.45 + 0.55 * p.dash.D / DASH.d) * 4 * u * (1 - u))(clamp(p.dash.t / p.dash.dur, 0, 1)) : 0;
+  p.leap = lerp(p.leap || 0, p.dash ? 1 : 0, Math.min(1, rdt * (p.dash ? 32 : 10))); const hop2 = p.dash ? (u => (hopping(p) ? HOP.up : DASH.up * (0.45 + 0.55 * p.dash.D / DASH.d)) * 4 * u * (1 - u))(clamp(p.dash.t / p.dash.dur, 0, 1)) : 0;
   let by = 0, pit = 0, roll = 0, drop = 0, splay = 0; const sw = p.swing, A = sw && ACT[sw.act];   // 몸통 돌림·앞기울기·옆기울기·바닥에 붙음·다리 벌림
   if (A) {
     const f = swF(sw), t = sw.t, K = (...v) => kf(HITK, v, f), ss = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
@@ -2651,9 +2666,9 @@ function dashPress() {
   if (P0.dashCd > 0 || P0.dash) return; if (net.guest) netSend({ t: 'dash', x: r2(joyIn.x), y: r2(joyIn.y) }); else dashGo(P0, joyIn.x, joyIn.y);
 }
 function dashUI() {
-  const cd = Math.max(0, P0.dashCd || 0), left = Math.ceil(cd / S.speed - 0.05), off = state !== 'rally' || !dashOn(), half = !off && P0.rec > 0, key = [Math.round(cd / DASH.cd * 50), left, off, half].join(); if (key === dashUIKey) return;
+  const cd = Math.max(0, P0.dashCd || 0), left = Math.ceil(cd / S.speed - 0.05), off = state !== 'rally' || !dashOn(), half = !off && P0.rec > 0, hop = !off && cd <= 0 && hopReady(P0), now = hop && plan.t - rallyT < HOP.dur - 0.06 && plan.pt.y >= 2, key = [Math.round(cd / DASH.cd * 50), left, off, half, hop, now].join(); if (key === dashUIKey) return;
   const was = dashUIKey && +dashUIKey.split(',')[0] > 0; dashUIKey = key; const busy = cd > 0;
-  dashBtn.style.setProperty('--p', Math.round((1 - cd / DASH.cd) * 100) + '%'); dashBtn.classList.toggle('cd', busy); dashBtn.classList.toggle('dim', off); dashBtn.firstElementChild.textContent = busy ? left + '초' : '대시'; dashBtn.lastElementChild.textContent = half ? '거리 절반' : '점프 돌진';
+  dashBtn.style.setProperty('--p', Math.round((1 - cd / DASH.cd) * 100) + '%'); dashBtn.classList.toggle('cd', busy); dashBtn.classList.toggle('dim', off); dashBtn.firstElementChild.textContent = busy ? left + '초' : hop ? '점프' : '대시'; dashBtn.lastElementChild.textContent = now ? '지금 강타!' : hop ? '제자리' : half ? '거리 절반' : '점프 돌진'; dashBtn.classList.toggle('now', now);
   if (was && !busy && state === 'rally') { dashBtn.classList.remove('ok'); void dashBtn.offsetWidth; dashBtn.classList.add('ok'); }
 }
 dashBtn.addEventListener('pointerdown', e => { e.preventDefault(); dashPress(); if (navigator.vibrate) { try { navigator.vibrate(8); } catch (er) {} } });
