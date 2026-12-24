@@ -155,7 +155,7 @@ details ul{padding-left:18px;margin:6px 0}
 #pkStage{position:absolute;touch-action:none;cursor:grab}#pkStage:active{cursor:grabbing}
 #pkTag{position:absolute;left:calc(env(safe-area-inset-left) + 16px);top:calc(env(safe-area-inset-top) + 12px);pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,.8)}#pkName{font-size:30px;font-weight:900;font-style:italic;line-height:1.1}#pkWho{display:inline-block;padding:1px 10px;border-radius:7px;font-size:13px;font-weight:800;text-shadow:none}
 .pkTop{display:flex;align-items:center;justify-content:space-between}.pkTop h2{margin:0;font-size:20px}.pkTop .ghost{width:auto;min-height:36px;padding:0 14px;margin:0;font-size:14px}
-#pkTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#pick.two #pkTabs{grid-template-columns:1fr 1fr}#pick.two .cpu{display:none}
+#pkTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 #pkTabs button{display:flex;align-items:center;gap:6px;min-height:46px;padding:3px 6px;border-radius:11px;border:2px solid transparent;color:#fff;font-size:14px;font-weight:800;white-space:nowrap;opacity:.72}#pkTabs img{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.18)}
 #pkTabs button[aria-pressed=true]{border-color:var(--gold);opacity:1}
 #pkGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;flex:1;min-height:0;overflow:auto;touch-action:pan-y;align-content:start}
@@ -165,8 +165,13 @@ details ul{padding-left:18px;margin:6px 0}
 @media (min-aspect-ratio:1/1){.pk{right:calc(env(safe-area-inset-right) + 12px);top:50%;transform:translateY(-50%);width:min(56vw,560px);max-height:calc(100vh - 16px)}#pkStage{left:0;top:0;bottom:0;right:calc(min(56vw,560px) + 12px)}}
 @media (max-aspect-ratio:1/1){.pk{left:10px;right:10px;width:auto;bottom:calc(env(safe-area-inset-bottom) + 10px);max-height:62vh}#pkStage{left:0;right:0;top:0;height:49vh}#pkTabs button{flex-direction:column;gap:1px;font-size:13px}}
 @media (min-aspect-ratio:1/1) and (max-height:430px){.pk{gap:6px;padding:8px 12px}.pkTop h2{font-size:17px}.pkTop .ghost{min-height:32px}#pkTabs button{min-height:40px}#pkTabs img{width:30px;height:30px}#pkGrid img{width:min(100%,52px)}#pkGrid button{padding:3px 2px 2px}.pkGo button{min-height:44px}}
-#quitBtn,#spdNote,body.online .solo,body.guest .own{display:none}body.guest #spdNote{display:block;margin:2px 0 12px;font-weight:700}#holdNote{margin:0 0 10px;color:var(--gold);font-weight:700}#holdNote:empty{display:none}body.online #quitBtn{display:block}body.online #menu h1{margin-bottom:12px}
-.go{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin:0 0 14px}.go .big{margin:0;height:auto;min-height:60px;padding:6px}#netBtn{background:#2558ac;color:#fff}#netBtn span{display:block;font-size:12px;font-weight:400;color:#d5e5f8}#resumeBtn{margin:0 0 8px}#resumeBtn[style*=block]+.go #startBtn{background:#173349;color:#fff}#menuNote:empty,#netStat:empty{display:none}#menuNote{margin:0 0 12px;padding:9px 12px;border-radius:10px;background:#173349;font-weight:700}
+#quitBtn,#spdNote,body.online .solo,body.guest .own{display:none}body.guest #spdNote{display:block;margin:2px 0 12px;font-weight:700}#holdNote{margin:0 0 10px;color:var(--gold);font-weight:700}#holdNote:empty{display:none}body.online #quitBtn{display:block}body.online #homeBtn{display:none}
+.home h1{text-align:center;margin:4px 0 14px}.home .big{display:block;min-height:62px;margin:0 0 10px;font-size:20px}.home .big:last-child{margin:0}.big span{display:block;font-size:13px;font-weight:400}#netBtn{background:#2558ac;color:#fff}#confBtn{background:#24435c;color:#fff}#homeRes{min-height:50px;background:#1f7a4a;color:#fff}
+.wide{width:min(94vw,460px)}.wide h1{margin-bottom:10px}.opts{display:grid;gap:0 18px}.two{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:4px}.two.eq{grid-template-columns:1fr 1fr}.two button{margin:0;min-height:50px}#pause h1,#conf h1{margin-bottom:10px}#pause #resumeBtn{margin:0 0 14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 10px;padding:4px;border-radius:12px;background:#0a1826}.tabs button{min-height:40px;border:none;border-radius:9px;background:transparent;color:#bcd3e6;font-size:15px;font-weight:700}.tabs button[aria-pressed=true]{background:#2558ac;color:#fff}#net h1{font-size:20px;margin:0;flex:1}#net #netBack{width:auto;flex:none;min-height:44px;margin:0;padding:0 14px}#net .big{margin-top:4px}#net .hostOnly,#net #hostBtn,#net #joinForm{display:none}#net.host :is(.hostOnly,#hostBtn){display:block}body.m1 #net .dbl{display:none}#net:not(.host) #joinForm{display:block}#joinForm .tip{margin:0 0 10px}#conf .opt .ghost{margin:18px 0 0}body.m1 .dbl{display:none}body.one #mate{display:none}body.one #dash{grid-column:1/-1}
+@media (min-width:640px){.wide{width:min(94vw,760px)}.opts{grid-template-columns:1fr 1fr}#netRoom{max-width:460px;margin:auto}}
+@media (min-width:640px) and (max-height:430px){#setup h1,#pause h1,#conf h1{font-size:22px;margin-bottom:6px}#net h1{margin:0;font-size:20px}.wide{padding:10px 16px}.wide .seg{margin:2px 0 6px}.wide .seg button{min-height:38px}.tabs{margin:4px 0 6px;padding:3px}.tabs button{min-height:36px}#net .big{min-height:44px;margin-top:2px}#net #netBack{min-height:38px}#netWho{min-height:38px}#netWho img{width:30px;height:30px}.home h1{margin:0 0 10px}}
+#menuNote:empty,#netStat:empty{display:none}#menuNote{margin:0 0 12px;padding:9px 12px;border-radius:10px;background:#173349;font-weight:700}
 .netTop{display:flex;align-items:center;justify-content:space-between;gap:8px}#netWho{flex:none;display:flex;align-items:center;gap:5px;min-height:44px;padding:3px 11px 3px 4px;border:1px solid #36546e;border-radius:12px;background:#173349;color:#e6f1fa;font-size:13px;font-weight:700}#netWho img{width:36px;height:36px;border-radius:8px;background:#1857c4}
 #joinForm{margin-top:18px}.joinRow{display:flex;gap:8px;margin-top:4px}
 .joinRow input{flex:1;height:50px;padding:0 12px;border-radius:12px;border:1px solid #36546e;background:#0b1c2b;color:#fff;font:800 20px/1 inherit;font-family:inherit;letter-spacing:.08em;-webkit-user-select:text;user-select:text;touch-action:auto}
@@ -186,35 +191,49 @@ body:has(.overlay:not(.hide)) :is(#joyZone,#joy,#shots,#servePanel,#hud,#ping,#p
 @media (min-width:640px) and (max-height:720px){#stats{grid-column:2;grid-row:1/3}#overCard{max-width:780px;width:94vw;display:grid;grid-template-columns:minmax(200px,.8fr) 1.2fr;column-gap:26px;align-items:center}#overCard #stats{margin:0}}
 @media (min-width:640px) and (max-height:380px){#overCard{padding:10px 18px}#overCard #stats{font-size:13px}.sr{padding:2px 0}.sr b{font-size:15px}.sl{padding:2px 0}}
 </style>
-<div id="menu" class="overlay"><div class="card">
-  <h1>3D 배드민턴 복식</h1>
-  <p class="sub solo">나 + CPU 파트너 vs CPU 2명 · 랠리 포인트제</p>
+<div id="menu" class="overlay"><div class="card home">
+  <h1>3D 배드민턴</h1>
   <p id="menuNote"></p>
-  <button class="big" id="resumeBtn" style="display:none">계속하기</button>
-  <div class="go solo"><button class="big" id="startBtn">경기 시작</button><button class="big" id="netBtn">온라인 대전<span>방 만들기 · 방 번호로 입장</span></button></div>
-  <div class="lbl solo">경기 점수</div>
-  <div class="seg solo" data-k="target"><button data-v="11" class="on">11점</button><button data-v="21">21점</button></div>
-  <div class="lbl solo">상대 난이도</div>
-  <div class="seg solo" data-k="diff"><button data-v="0">초심</button><button data-v="1" class="on">C조</button><button data-v="2">A조</button><button data-v="3">자강</button></div>
-  <div class="lbl">게임 속도</div>
-  <p id="spdNote"></p>
-  <div class="seg own" data-k="speed"><button data-v="0.5">느림</button><button data-v="0.65" class="on">보통</button><button data-v="0.85">빠름</button><button data-v="1">실제</button></div>
-  <div class="lbl">내 선수 이동</div>
-  <div class="seg" data-k="autoMove"><button data-v="1" class="on">자동 이동</button><button data-v="0">직접 이동</button></div>
-  <div class="lbl">버튼을 안 눌렀을 때</div>
-  <div class="seg" data-k="autoShot"><button data-v="1" class="on">자동으로 침</button><button data-v="0">놓침</button></div>
-  <div class="lbl">그래픽</div>
-  <div class="seg" data-k="gfx"><button data-v="1" class="on">고화질</button><button data-v="0">가볍게</button></div>
-  <div class="lbl">득점 연출 · 강타 슬로모션</div>
-  <div class="seg" data-k="show"><button data-v="2" class="on">전부 보기</button><button data-v="1">리플레이 없이</button><button data-v="0">끄기</button></div>
-  <div class="lbl">소리</div>
-  <div class="seg" data-k="snd"><button data-v="1" class="on">켜기</button><button data-v="0.4">작게</button><button data-v="0">끄기</button></div>
-  <button class="ghost" id="quitBtn">온라인 대전 나가기</button>
-  <button class="ghost" id="fsBtn" style="display:none">전체 화면</button>
+  <button class="big" id="homeRes">하던 경기 계속하기</button>
+  <button class="big" id="soloBtn">싱글모드<span>컴퓨터와 단식 · 복식</span></button>
+  <button class="big" id="netBtn">온라인 대전<span>방 만들기 · 방 번호로 입장</span></button>
+  <button class="big" id="confBtn">설정<span>그래픽 · 연출 · 소리 · 조작법</span></button>
+</div></div>
+<div id="setup" class="overlay hide"><div class="card wide">
+  <h1>싱글모드</h1>
+  <div class="opts">
+    <div class="opt"><div class="lbl">경기 방식</div><div class="seg" data-k="mode"><button data-v="2" class="on">복식</button><button data-v="1">단식</button></div></div>
+    <div class="opt"><div class="lbl">경기 점수</div><div class="seg" data-k="target"><button data-v="11" class="on">11점</button><button data-v="21">21점</button></div></div>
+    <div class="opt"><div class="lbl">상대 난이도</div><div class="seg" data-k="diff"><button data-v="0">초심</button><button data-v="1" class="on">C조</button><button data-v="2">A조</button><button data-v="3">자강</button></div></div>
+    <div class="opt"><div class="lbl">게임 속도</div><div class="seg" data-k="speed"><button data-v="0.5">느림</button><button data-v="0.65" class="on">보통</button><button data-v="0.85">빠름</button><button data-v="1">실제</button></div></div>
+    <div class="opt"><div class="lbl">내 선수 이동</div><div class="seg" data-k="autoMove"><button data-v="1" class="on">자동 이동</button><button data-v="0">직접 이동</button></div></div>
+    <div class="opt"><div class="lbl">버튼을 안 눌렀을 때</div><div class="seg" data-k="autoShot"><button data-v="1" class="on">자동으로 침</button><button data-v="0">놓침</button></div></div>
+  </div>
+  <div class="two"><button class="ghost" id="setupBack">뒤로</button><button class="big" id="startBtn">캐릭터 고르기</button></div>
+</div></div>
+<div id="pause" class="overlay hide"><div class="card wide">
+  <h1>일시정지</h1>
+  <button class="big" id="resumeBtn">계속하기</button>
+  <div class="opts">
+    <div class="opt"><div class="lbl">게임 속도</div><p id="spdNote"></p><div class="seg own" data-k="speed"><button data-v="0.5">느림</button><button data-v="0.65" class="on">보통</button><button data-v="0.85">빠름</button><button data-v="1">실제</button></div></div>
+    <div class="opt"><div class="lbl">내 선수 이동</div><div class="seg" data-k="autoMove"><button data-v="1" class="on">자동 이동</button><button data-v="0">직접 이동</button></div></div>
+    <div class="opt"><div class="lbl">버튼을 안 눌렀을 때</div><div class="seg" data-k="autoShot"><button data-v="1" class="on">자동으로 침</button><button data-v="0">놓침</button></div></div>
+  </div>
+  <div class="two eq"><button class="ghost" id="pauseConf">설정</button><button class="ghost" id="homeBtn">처음 화면으로</button><button class="ghost" id="quitBtn">온라인 대전 나가기</button></div>
+</div></div>
+<div id="conf" class="overlay hide"><div class="card wide">
+  <h1>설정</h1>
+  <div class="opts">
+    <div class="opt"><div class="lbl">그래픽</div><div class="seg" data-k="gfx"><button data-v="1" class="on">고화질</button><button data-v="0">가볍게</button></div></div>
+    <div class="opt"><div class="lbl">득점 연출 · 강타 슬로모션</div><div class="seg" data-k="show"><button data-v="2" class="on">전부 보기</button><button data-v="1">리플레이 없이</button><button data-v="0">끄기</button></div></div>
+    <div class="opt"><div class="lbl">소리</div><div class="seg" data-k="snd"><button data-v="1" class="on">켜기</button><button data-v="0.4">작게</button><button data-v="0">끄기</button></div></div>
+    <div class="opt"><button class="ghost" id="fsBtn" style="display:none">전체 화면</button></div>
+  </div>
   <details>
     <summary>조작법</summary>
     <ul>
-      <li><b>캐릭터</b>: 경기를 시작하기 전에 네 명의 캐릭터를 골라요. 사람 4명과 동물 6마리가 있고, 능력은 모두 같아요. 온라인 대전에서는 나와 파트너의 캐릭터를 고르면 상대 화면에도 그대로 보여요. 빈 곳을 옆으로 끌면 돌려 볼 수 있어요.</li>
+      <li><b>캐릭터</b>: 경기를 시작하기 전에 뛰는 선수들의 캐릭터를 골라요. 사람 4명과 동물 6마리가 있고, 능력은 모두 같아요. 온라인 대전에서는 나와 파트너의 캐릭터를 고르면 상대 화면에도 그대로 보여요. 빈 곳을 옆으로 끌면 돌려 볼 수 있어요.</li>
+      <li><b>단식</b>: 파트너 없이 1:1로 붙어요. 양옆이 좁아져서 <b>어둡게 칠한 줄 사이는 아웃</b>이고, 서브는 맨 뒤 줄까지 넣을 수 있어요. 혼자 다 뛰어야 하니 길게와 짧게로 상대를 흔들고, 급할 때 대시를 쓰세요.</li>
       <li>버튼은 3개예요. 공 높이와 위치에 맞는 구질이 자동으로 나가고, 버튼 아래 작은 글씨로 미리 보여요.</li>
       <li><b>강하게</b>: 높은 공은 네트 앞에서도 스매시, 중간 공은 드라이브, 네트 앞에 살짝 뜬 공은 푸시. 스매시를 받을 때도 낮고 빠른 드라이브로 맞받아쳐요. 못 넘길 만큼 낮은 공은 걷어 올립니다.</li>
       <li><b>길게</b>: 상대 코트 뒤쪽 끝까지 보내는 클리어.</li>
@@ -238,11 +257,12 @@ body:has(.overlay:not(.hide)) :is(#joyZone,#joy,#shots,#servePanel,#hud,#ping,#p
       <li>직접 이동: 조이스틱 = 이동. 파트너 공이라도 내가 더 가까이 가면 내가 칩니다. 조준은 버튼을 밀어서 합니다.</li>
       <li>코트의 원이 공을 칠 위치예요. <b>노란 원</b>은 내 공, 파란 원은 파트너 공입니다.</li>
       <li>밖으로 나가는 공은 알아서 보냅니다. 그래도 치고 싶으면 공이 넘어온 뒤에 버튼을 누르세요.</li>
-      <li><b>온라인 대전</b>: 한 명이 방을 만들고, 다른 한 명이 방 번호를 넣으면 1:1로 붙어요. 각자 옆에는 CPU 파트너가 있어요. 게임 속도는 방을 만드는 사람이 고르고, 경기 중에도 일시정지 메뉴에서 바꿀 수 있어요. 경기 점수도 방을 만든 사람의 설정을 따라요.</li>
+      <li><b>온라인 대전</b>: 한 명이 방을 만들고, 다른 한 명이 방 번호를 넣으면 붙어요. 단식은 1:1이고, 복식은 각자 옆에 CPU 파트너가 있어요. 경기 방식, 점수, 파트너 실력, 게임 속도는 방을 만든 사람의 설정을 따르고, 속도는 경기 중에도 일시정지 화면에서 바꿀 수 있어요.</li>
       <li>키보드: WASD/방향키(직접 이동에서는 WASD 이동, ←→ 조준), 1 강하게, 2 길게, 3 짧게, 4 파트너에게 시키기, 스페이스 대시, Q 숏서브, E 롱서브</li>
     </ul>
   </details>
   <p class="tip">가로 화면을 권장해요.</p>
+  <button class="big" id="confBack">뒤로</button>
 </div></div>
 <div id="pick" class="overlay hide">
   <div id="pkStage"></div>
@@ -254,17 +274,24 @@ body:has(.overlay:not(.hide)) :is(#joyZone,#joy,#shots,#servePanel,#hud,#ping,#p
     <div class="pkGo"><button class="ghost" id="pkRand">무작위</button><button class="big" id="pkGo">경기 시작</button></div>
   </div>
 </div>
-<div id="net" class="overlay hide"><div class="card">
-  <div class="netTop"><h1>온라인 대전</h1><button id="netWho"></button></div>
-  <p class="sub">친구와 1:1로 붙어요. 각자 옆에는 CPU 파트너가 있어요.</p>
+<div id="net" class="overlay hide"><div class="card wide">
+  <div class="netTop"><button class="ghost" id="netBack">뒤로</button><h1>온라인 대전</h1><button id="netWho"></button></div>
   <div id="netPick">
-    <div class="lbl">게임 속도 (방을 만들 때)</div>
-    <div class="seg" data-k="speed"><button data-v="0.5">느림</button><button data-v="0.65" class="on">보통</button><button data-v="0.85">빠름</button><button data-v="1">실제</button></div>
-    <button class="big" id="hostBtn">방 만들기</button>
+    <div class="tabs"><button id="tabHost" aria-pressed="true">방 만들기</button><button id="tabJoin" aria-pressed="false">방 번호로 들어가기</button></div>
     <form id="joinForm">
       <label class="lbl" for="codeIn">친구가 알려 준 방 번호</label>
       <div class="joinRow"><input id="codeIn" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="숫자 6자리"><button type="submit">들어가기</button></div>
+      <p class="tip">경기 방식, 점수, 게임 속도는 방을 만든 친구가 정해요.</p>
     </form>
+    <div class="opts">
+    <div class="opt hostOnly"><div class="lbl">경기 방식</div><div class="seg" data-k="mode"><button data-v="2" class="on">복식</button><button data-v="1">단식</button></div></div>
+    <div class="opt hostOnly"><div class="lbl">경기 점수</div><div class="seg" data-k="target"><button data-v="11" class="on">11점</button><button data-v="21">21점</button></div></div>
+    <div class="opt hostOnly dbl"><div class="lbl">CPU 파트너 난이도</div><div class="seg" data-k="diff"><button data-v="0">초심</button><button data-v="1" class="on">C조</button><button data-v="2">A조</button><button data-v="3">자강</button></div></div>
+    <div class="opt hostOnly"><div class="lbl">게임 속도</div><div class="seg" data-k="speed"><button data-v="0.5">느림</button><button data-v="0.65" class="on">보통</button><button data-v="0.85">빠름</button><button data-v="1">실제</button></div></div>
+    <div class="opt"><div class="lbl">내 선수 이동</div><div class="seg" data-k="autoMove"><button data-v="1" class="on">자동 이동</button><button data-v="0">직접 이동</button></div></div>
+    <div class="opt"><div class="lbl">버튼을 안 눌렀을 때</div><div class="seg" data-k="autoShot"><button data-v="1" class="on">자동으로 침</button><button data-v="0">놓침</button></div></div>
+    </div>
+    <button class="big" id="hostBtn">방 만들기</button>
   </div>
   <div id="netRoom" style="display:none">
     <div class="lbl">방 번호</div>
@@ -273,7 +300,6 @@ body:has(.overlay:not(.hide)) :is(#joyZone,#joy,#shots,#servePanel,#hud,#ping,#p
     <button class="big" id="shareBtn">초대 링크 보내기</button>
   </div>
   <p id="netStat" role="status"></p>
-  <button class="ghost" id="netBack">뒤로</button>
 </div></div>
 <div id="hold" class="overlay hide"><div class="card">
   <p id="holdTxt" role="status"></p>
@@ -385,7 +411,7 @@ function groupShot(g, zone, dNet, y, aim) {
   return dNet < (zone === 'mid' ? 2.4 : 3.0) ? 'hairpin' : 'drop';
 }
 
-const S = { who: [0, 1, 2, 3], target: 11, diff: 1, speed: 0.65, gfx: 1, show: 2, cel: 1, snd: 1, autoMove: true, autoShot: true };
+const S = { who: [0, 1, 2, 3], target: 11, diff: 1, speed: 0.65, mode: 2, gfx: 1, show: 2, cel: 1, snd: 1, autoMove: true, autoShot: true };
 // react: 상대가 친 뒤 첫발까지(초), speed: 최고 속도(m/s), acc: 가속도(m/s²), eye: 작을수록 빈 곳을 정확히 노린다, def: 작을수록 스매시를 잘 받는다
 const DIFF = [
   { react: 0.32, speed: 3.2, acc: 6, sigma: 0.55, mistake: 0.07, net: 0.5, judge: 0.75 },
@@ -815,7 +841,7 @@ function setPP(on) { pp.on = on; document.body.classList.toggle('novig', !msaa |
 function applyGfx() {   // 0 가볍게 / 1 고화질
   mirror.on = !!S.gfx; sun.castShadow = !!S.gfx; setPP(!msaa && !!S.gfx); setPx(Math.min(window.devicePixelRatio || 1, S.gfx ? 2 : 1.25));
   crowd.forEach((g, i) => { g.visible = !!S.gfx || i === 0; });
-  for (const p of players) p.m.blob.material.opacity = S.gfx ? 0.2 : 0.38;
+  for (const p of ALL) p.m.blob.material.opacity = S.gfx ? 0.2 : 0.38;
   Object.assign(aq, { n: 0, late: 0, sum: 0, step: 0, first: 0, off: false });
 }
 // 화면이 밀리면 눈에 덜 띄는 것부터 한 단계씩 낮춘다: 반사 → 해상도 → FXAA. 그림자는 경기 중에 끄면 재질을 모두 다시 만드느라 2초쯤 멈추므로 건드리지 않는다
@@ -1228,21 +1254,31 @@ function buildPlayer(K, A, isHuman) {
 }
 function dressAs(p, who) {   // 캐릭터를 바꿔 입힌다. 유니폼은 자리 그대로
   if (!CAST[who]) who = p.id; if (p.m && p.who === who) return; const old = p.m; p.who = who; p.m = buildPlayer(KITS[p.id], CAST[who], p === P0 || (!old && p.id === 0)); p.pose = p.bodyP = null; scene.add(p.m.root); if (!old) return;
-  p.m.root.position.copy(old.root.position); p.m.root.rotation.y = old.root.rotation.y; scene.remove(old.root); old.dead = true; for (const k in old.eyes) old.eyes[k].dispose(); for (const o of old.own) o.dispose();
+  p.m.root.position.copy(old.root.position); p.m.root.rotation.y = old.root.rotation.y; p.m.root.visible = !p.off; scene.remove(old.root); old.dead = true; for (const k in old.eyes) old.eyes[k].dispose(); for (const o of old.own) o.dispose();
 }
 
-const players = [];
+const players = [], ALL = [];   // players: 지금 뛰는 선수, ALL: 네 명 모두
+let one = false, goal = 11, lv = 1;   // one: 단식 경기인가, goal·lv: 이 경기의 점수와 난이도
 try { const w = JSON.parse(localStorage.getItem('bd3d-settings') || '{}').who; if (Array.isArray(w)) S.who = S.who.map((d, i) => CAST[w[i]] ? w[i] : d); } catch (e) {}
 function makeP(id, team, isHuman, name) {
   const p = { id, team, isHuman, name, m: null, who: -1, x: 0, z: 0, tx: 0, tz: 0, delay: 0, prof: HUMAN, swing: null, phase: 0, ms: 0, vx: 0, vz: 0, fwd: 0, lat: 0, still: 0, pace: 3, hop: 0, yaw: team === 0 ? 0 : Math.PI };
-  players.push(p); return p;
+  players.push(p); ALL.push(p); return p;
 }
 const P0 = makeP(0, 0, true, '나'), P1 = makeP(1, 0, false, '파트너'), P2 = makeP(2, 1, false, '상대 A'), P3 = makeP(3, 1, false, '상대 B');
 for (const p of players) dressAs(p, S.who[p.id]);
 const teams = [{ court: { R: P0, L: P1 } }, { court: { R: P2, L: P3 } }];
 const side = t => (t === 0 ? 1 : -1);
+function setMode(v) {   // 단식이면 나와 상대 한 명만 남긴다
+  one = !!v; players.length = 0; for (const p of ALL) { p.off = one && (p.id & 1) === 1; p.m.root.visible = !p.off; if (p.off) { p.swing = p.dash = null; drawArc(p, 9); } else players.push(p); }
+  lanes.visible = one; document.body.classList.toggle('one', one); P2.name = net.on || one ? '상대' : '상대 A'; $('n0').textContent = one ? '나' : '우리 팀'; $('n1').textContent = one ? '상대' : '상대 팀'; lastBtnKey = '';
+}
+const courts = () => { for (const [t, a, b] of [[0, P0, P1], [1, P2, P3]]) teams[t].court = { R: a, L: one ? a : b }; };
 const playersOf = t => players.filter(p => p.team === t);
 const xSign = (t, label) => (label === 'R' ? 1 : -1) * side(t);
+
+// 단식에서 쓰지 않는 양옆 줄 사이
+const lanes = new THREE.Group(); lanes.visible = false; scene.add(lanes);
+for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(HALF_W - 2.63, HALF_L * 2), new THREE.MeshBasicMaterial({ color: 0x04140e, transparent: true, opacity: 0.5, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(sx * (HALF_W + 2.59) / 2, 0.012, 0); lanes.add(m); }
 
 // ===== 게임 상태 =====
 let state = 'menu', paused = false, started = false;
@@ -1355,12 +1391,13 @@ function predict() {
   }
   return { samples: out, land: { x: st.x, z: st.z }, net: st.net };
 }
-const inBounds = (x, z) => Math.abs(x) <= HALF_W + 0.02 && Math.abs(z) <= HALF_L + 0.02;
+const SINGLE_W = 2.59, courtW = () => one ? SINGLE_W : HALF_W;
+const inBounds = (x, z) => Math.abs(x) <= courtW() + 0.02 && Math.abs(z) <= HALF_L + 0.02;
 function inServiceBox(x, z) {
   const rt = 1 - servingTeam, bx = xSign(rt, serveLabel), az = Math.abs(z);
-  return Math.sign(z) === side(rt) && x * bx >= -0.02 && Math.abs(x) <= HALF_W + 0.02 && az >= SHORT_LINE - 0.02 && az <= LONG_SVC + 0.02;
+  return Math.sign(z) === side(rt) && x * bx >= -0.02 && Math.abs(x) <= courtW() + 0.02 && az >= SHORT_LINE - 0.02 && az <= (one ? HALF_L : LONG_SVC) + 0.02;
 }
-const nearLine = l => Math.abs(Math.abs(l.x) - HALF_W) < 0.3 || Math.abs(Math.abs(l.z) - HALF_L) < 0.3;
+const nearLine = l => Math.abs(Math.abs(l.x) - courtW()) < 0.3 || Math.abs(Math.abs(l.z) - HALF_L) < 0.3;
 
 // ===== 구질 판단 =====
 const zoneOf = h => (h >= 1.95 ? 'over' : h >= 1.0 ? 'mid' : 'low');
@@ -1389,7 +1426,7 @@ function wpick(w, av) {
 // 상대가 내 앞 네트에 붙어 있는가 → 헤어핀을 놓으면 푸시를 맞는다
 const netGuarded = (team, x) => playersOf(1 - team).some(o => Math.abs(o.z) < 2.3 && Math.abs(o.x - x) < 1.7);
 // 구질 비율: 2022~2025 월드투어 남자 복식 24경기(DShuttleNet)에 맞춰 조정
-const W = {
+const WD = {
   kill: { smash: 90, push: 10, drop: 10 }, midOver: { smash: 82, drop: 10, cut: 8 }, rear: { smash: 72, drop: 13, cut: 9, clear: 6 },
   line: { drive: 80, block: 10, under: 10 }, def: { drive: 50, block: 40, under: 10 }, defG: { drive: 62, block: 26, under: 12 },
   flat: { drive: 88, block: 8, under: 4 },
@@ -1401,8 +1438,11 @@ const W = {
   rush: { block: 56, drive: 32, under: 12 },   // 네트 앞에서 강타를 간신히 댄 공
   third: { drive: 60, under: 34, hairpin: 6 }, thirdLow: { under: 88, hairpin: 12 }, flat3: { smash: 58, drop: 19, cut: 13, clear: 10 },   // 서브 리시브 헤어핀 다음 3구
 };
+// 단식: 빈 곳이 넓어 클리어와 드롭으로 흔들고, 네트 앞에서는 깊게 걷어 올릴 때가 많다
+const W1 = Object.assign({}, WD, { midOver: { smash: 62, drop: 20, cut: 12, clear: 6 }, rear: { smash: 26, drop: 26, cut: 14, clear: 34 }, def: { drive: 18, block: 50, under: 32 }, defG: { drive: 26, block: 26, under: 48 }, flat: { drive: 44, block: 26, under: 30 },
+  ret: { push: 14, hairpin: 46, drive: 4, under: 36 }, retLow: { hairpin: 52, drive: 4, under: 44 }, net2: { hairpin: 34, drive: 4, under: 62 }, net: { hairpin: 58, drive: 2, under: 40 }, mid: { drive: 36, push: 4, under: 60 }, third: { drive: 24, under: 58, hairpin: 18 }, thirdLow: { under: 76, hairpin: 24 }, flat3: { smash: 44, drop: 26, cut: 12, clear: 18 } });
 function cpuChoose(p, zone, dNet, av) {
-  let w;
+  const W = one ? W1 : WD; let w;
   const guarded = netGuarded(p.team, shut.x), smart = Math.random() < p.prof.net || (readsSoft(p.team) && !!SOFT[lastShot]);
   if (rushed && dNet < 2.8) w = W.rush;
   else if (av[0] === 'push') w = W.push;
@@ -1432,6 +1472,10 @@ function place(p, x, z) { p.x = p.tx = x; p.z = p.tz = z; p.vx = p.vz = p.fwd = 
 // mode: 'attack' 앞뒤 / 'defense' 좌우 나란히
 function setFormation(team, mode, anchor, apt, delay, tgtX) {
   const s = side(team), ps = playersOf(team);
+  if (one) {   // 단식: 치고 나면 다음 공이 올 곳의 한가운데로 돌아온다
+    if (anchor) return; const p = ps[0], sh = lastHitTeam === team ? lastShot : '', z = sh === 'hairpin' ? 2.5 : sh === 'drop' || sh === 'cut' || sh === 'block' ? 3.0 : mode === 'defense' ? 3.8 : 3.4;
+    setTarget(p, (tgtX || 0) * 0.22, s * (readsSoft(team) ? Math.min(z, 2.9) : z), delay, p.prof.speed); return;
+  }
   if (anchor) {
     const other = ps[0] === anchor ? ps[1] : ps[0];
     if (mode === 'attack') setTarget(other, apt.x * 0.3, Math.abs(apt.z) > 3.3 ? s * 2.0 : s * 4.3, other.prof.react);
@@ -1506,7 +1550,7 @@ function makePlan(team, members) {
   const outB = isServeFlight ? !inServiceBox(pr.land.x, pr.land.z) : !inBounds(pr.land.x, pr.land.z);
   const hard = hardIn() ? lastShot : null, react = lastShot === 'push' ? 0.6 : readsSoft(team) && SOFT[lastShot] ? 0.35 : 1;
   let best = null;
-  if (hard && !members && !outB) for (const p of playersOf(team)) p.slip = slips(p, pr.samples, hard);
+  if (hard && !members && !outB && !one) for (const p of playersOf(team)) p.slip = slips(p, pr.samples, hard);
   for (const p of (members || playersOf(team))) {
     if (p.slip && playersOf(team).some(o => !o.slip)) continue;
     const c = bestSample(p, pr.samples, s, hard, react);
@@ -1581,9 +1625,9 @@ function orderMove(h) {   // 맡겨 둔 동안: 파트너는 받기 좋은 가�
 }
 const ourBall = () => state === 'rally' && plan && !plan.done && plan.team === 0;
 function callMate() {
-  if ((state !== 'rally' && state !== 'serve') || paused) return; sndTap(); if (net.guest) netSend({ t: 'mate' }); else mateCall(P0);
+  if (one || (state !== 'rally' && state !== 'serve') || paused) return; sndTap(); if (net.guest) netSend({ t: 'mate' }); else mateCall(P0);
 }
-function mateCall(h) {   // 내 공이면 파트너에게, 파트너 공이면 나에게. 상대가 칠 차례면 다음 공을 맡긴다
+function mateCall(h) { if (one) return;   // 내 공이면 파트너에게, 파트너 공이면 나에게. 상대가 칠 차례면 다음 공을 맡긴다
   const c = h.c, m = c.mate;
   if (!(state === 'rally' && plan && !plan.done && plan.team === h.team)) { c.order = !c.order; if (c.order) { orderMove(h); say(h, '다음은 네가 쳐!'); say(m, '오케이!', 0.35); } return; }
   if (isServeFlight) { tell(h, '서브는 받는 사람만 칠 수 있어요', 900); return; }
@@ -1601,7 +1645,7 @@ function chooseTarget(p, shot, from) {
   const s = side(p.team), opp = playersOf(1 - p.team), sp = SPEC[shot];
   const depth = shot === 'hairpin' ? sp.depth + rand(-0.1, 0.2) : sp.depth + rand(-0.25, 0.25);
   const lift = shot === 'under' && Math.abs(from.z) < LIFT_Z;
-  const maxX = lift ? 2.5 : (shot === 'drop' || shot === 'cut' || shot === 'hairpin') ? 2.3 : p.isHuman || p.prof.eye ? 2.5 : 2.25;
+  const wideX = lift ? 2.5 : (shot === 'drop' || shot === 'cut' || shot === 'hairpin') ? 2.3 : p.isHuman || p.prof.eye ? 2.5 : 2.25, maxX = wideX * (one ? 0.82 : 1);
   const tz = -s * (lift ? depth - 0.12 : depth);
   let x = 0;
   const am = p.isHuman ? aimOf(p.c) : 0;
@@ -1810,8 +1854,8 @@ function setupServe() {
   server = teams[st].court[serveLabel]; receiver = teams[rt].court[serveLabel];
   const sP = teams[st].court[other], rP = teams[rt].court[other];
   const s = side(st), sr = side(rt), xs = xSign(st, serveLabel), xr = xSign(rt, serveLabel);
-  place(server, xs * 0.55, s * 2.3); place(sP, -xs * 0.35, s * 4.1);
-  place(receiver, xr * 0.85, sr * 2.55); place(rP, -xr * 1.0, sr * 4.3);
+  place(server, xs * 0.55, s * 2.3); if (sP !== server) place(sP, -xs * 0.35, s * 4.1);
+  place(receiver, xr * (one ? 1.1 : 0.85), sr * (one ? 3.3 : 2.55)); if (rP !== receiver) place(rP, -xr * 1.0, sr * 4.3);
   shut.vx = shut.vy = shut.vz = 0; shut.net = false; holdShuttle();
   plan = null; for (const h of humans) Object.assign(h.c, { queued: null, order: false, btnAim: 0, held: null }); crossed = false; svRet = rushed = false; for (const p of players) { p.whiff = 0; p.slip = false; } lastHitTeam = -1; isServeFlight = false; rallyCount = 0; trailCount = 0;
   serveTimer = server.isHuman ? 0 : 1.1;
@@ -1824,9 +1868,9 @@ function doServe(kind) {
   const st = servingTeam, rt = 1 - st, sr = side(rt), bx = xSign(rt, serveLabel);
   let tx, tz;
   if (kind === 'sserve') { tx = bx * rand(0.3, 0.9); tz = sr * rand(2.2, 2.4); }
-  else { tx = bx * rand(1.0, 2.4); tz = sr * rand(5.55, 5.8); }
-  if (server.isHuman && Math.abs(server.c.aimX) > 0.2) tx = bx * (kind === 'sserve' ? 0.6 : 1.6) + server.c.aimX * 1.3;
-  tx = bx > 0 ? clamp(tx, 0.15, 2.9) : clamp(tx, -2.9, -0.15);
+  else { tx = bx * rand(one ? 0.6 : 1.0, one ? 2.0 : 2.4); tz = sr * (one ? rand(6.05, 6.35) : rand(5.55, 5.8)); }
+  if (server.isHuman && Math.abs(server.c.aimX) > 0.2) tx = bx * (kind === 'sserve' ? 0.6 : one ? 1.3 : 1.6) + server.c.aimX * (one ? 1.05 : 1.3);
+  tx = bx > 0 ? clamp(tx, 0.15, one ? 2.4 : 2.9) : clamp(tx, one ? -2.4 : -2.9, -0.15);
   const sg = server.isHuman ? 0.08 : server.prof.sigma * 0.3;
   tx += randn() * sg; tz += randn() * sg * 0.7;
   holdShuttle();
@@ -1863,8 +1907,8 @@ function onLand() {
   score[w]++;
   if (w === servingTeam) { const c = teams[w].court, t = c.R; c.R = c.L; c.L = t; }
   else servingTeam = w;
-  const cap = S.target === 21 ? 30 : 15;
-  gameOver = (score[w] >= S.target && score[w] - score[loser] >= 2) || score[w] >= cap;
+  const cap = goal === 21 ? 30 : 15;
+  gameOver = (score[w] >= goal && score[w] - score[loser] >= 2) || score[w] >= cap;
   net.ev('pt', { x, z, i: inn, w, y: reason, m: miss, f: fumble, s: score, v: servingTeam, o: gameOver });
   pointEnd(w, showy);
 }
@@ -2001,16 +2045,16 @@ function showStats() {
   const [a, b] = stat.team, el = $('stats'), best = loadBest(), nk = stat.me.kmh > best.kmh, nr = longest > best.rally, sec = Math.round(stat.time); el.textContent = '';
   const add = (tag, cls, txt, to) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; (to || el).append(e); return e; };
   const row = (n, x, y, u, low) => { const r = add('div', 'sr'); add('b', (low ? x < y : x > y) ? 'hi' : '', x ? x + (u || '') : '0', r); add('span', '', n, r); add('b', (low ? y < x : y > x) ? 'hi' : '', y ? y + (u || '') : '0', r); };
-  const hd = add('div', 'sr hd'); add('b', '', '우리 팀', hd); add('span', '', '', hd); add('b', '', '상대 팀', hd);
+  const hd = add('div', 'sr hd'); add('b', '', one ? '나' : '우리 팀', hd); add('span', '', '', hd); add('b', '', one ? '상대' : '상대 팀', hd);
   row('쳐서 딴 점수', a.win, b.win); row('실책', a.err, b.err, '', true); row('스매시', a.smash, b.smash, '번'); row('최고 스매시', a.kmh, b.kmh, ' km/h');
   const top = Object.entries(a.by).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([n, c]) => n + ' ' + c).join(' · ');
   const line = (n, t, rec) => { const l = add('div', 'sl'); add('span', '', n, l); add('b', '', t, l); if (rec) add('em', '', '신기록!', l); };
-  if (top) line('우리 팀 득점 구질', top);
+  if (top) line(one ? '내 득점 구질' : '우리 팀 득점 구질', top);
   line('내 활약', '득점 ' + stat.me.win + ' · 타구 ' + stat.me.hits); line('내 최고 스매시', stat.me.kmh ? stat.me.kmh + ' km/h' : '없음', nk);
   line('최장 랠리', longest + '타 (평균 ' + (stat.hits / Math.max(1, stat.pts)).toFixed(1) + '타)', nr);
   const nb = { kmh: Math.max(best.kmh, stat.me.kmh), rally: Math.max(best.rally, longest) }; line('내 역대 최고', (nb.kmh ? nb.kmh + ' km/h · ' : '') + nb.rally + '타');
   try { localStorage.setItem('bd3d-best', JSON.stringify(nb)); } catch (e) {}
-  return (net.on ? '온라인 대전' : '난이도 ' + DIFF_NAME[S.diff]) + ' · 플레이 시간 ' + Math.floor(sec / 60) + '분 ' + sec % 60 + '초';
+  return (one ? '단식' : '복식') + ' · ' + (net.on ? '온라인 대전' : '난이도 ' + DIFF_NAME[lv]) + ' · 플레이 시간 ' + Math.floor(sec / 60) + '분 ' + sec % 60 + '초';
 }
 // ===== 점프 대시 =====
 // 내 공(또는 가로챌 수 있는 파트너 공)이면 칠 자리로, 칠 공이 없으면 스틱이 가리키는 쪽으로 낮게 뛰어 튀어나간다.
@@ -2135,7 +2179,7 @@ function update(gdt, rdt) {
   if (slow.t < SLOW.end) { gdt *= slowRate(); slow.t += rdt; }
   rec.t += gdt;
   if (state === 'serve') {
-    if (!server.isHuman) { serveTimer -= gdt; if (serveTimer <= 0) doServe(Math.random() < 0.82 ? 'sserve' : 'lserve'); }
+    if (!server.isHuman) { serveTimer -= gdt; if (serveTimer <= 0) doServe(Math.random() < (one ? 0.6 : 0.82) ? 'sserve' : 'lserve'); }
     else holdShuttle();
   } else if (state === 'rally') {
     physAcc += gdt; if (stat) stat.time += rdt;
@@ -2189,7 +2233,7 @@ const cine = { on: '', t: 0, queue: [], star: null, yaw: 0, cel: 0, ct: 0, cam: 
 function cineStart(w, reason, clean) {   // clean: 실수(아웃·네트)가 아니라 쳐서 딴 점수
   slowEnd(); cine.on = 'wait'; cine.t = 0; cine.queue = [];
   if (!S.show || calm) { cine.on = ''; return false; }
-  cine.star = rec.who && rec.who.team === w ? rec.who : w === 0 ? P0 : net.on ? P2 : players[2 + Math.floor(Math.random() * 2)];
+  cine.star = rec.who && rec.who.team === w ? rec.who : w === 0 ? P0 : net.on ? P2 : one ? P2 : ALL[2 + Math.floor(Math.random() * 2)];
   cine.land = { x: shut.x, z: shut.z }; cine.queue.push('close'); if (clean && rec.hit >= 0 && rec.n > 20 && S.show > 1) cine.queue.push('replay');
   const mine = rec.who === cine.star;
   $('plateName').textContent = (w === 0 ? '득점! ' : '실점 · ') + cine.star.name; $('plateSub').textContent = mine && clean ? rec.shot + (rec.kmh ? ' ' + rec.kmh + ' km/h' : '') : reason; $('plate').className = 't' + w;
@@ -2488,8 +2532,8 @@ function draw(real) {
   scene.fog.near = game ? Math.hypot(camBase.y, camBase.z) + 9 : 24; scene.fog.far = scene.fog.near + 22;
   if (shot3) cineDraw(rdt);
   { const g = state === 'rally' && !cine.on ? physAcc : 0; vP.x = shut.x + shut.vx * g; vP.y = Math.max(0.02, shut.y + shut.vy * g); vP.z = shut.z + shut.vz * g; }
-  if (!rep || pick.on) for (const p of players) { drawPlayer(p, rdt); drawArc(p, rdt); dashTrail(p, rdt); }
-  for (const p of players) { p.m.face(...faceFor(p)); if (p.m.wag) p.m.wag(rdt, p); const st = !pick.on && cine.on === 'close' && cine.star === p; p.m.fist(st ? !!CEL[cine.cel].fist : !pick.on && cine.on !== 'replay' && (state === 'point' || state === 'over') && pointWinner === p.team); p.m.racket.visible = !(st && CEL[cine.cel].bare); }
+  if (!rep || pick.on) for (const p of pick.on ? ALL : players) { drawPlayer(p, rdt); drawArc(p, rdt); dashTrail(p, rdt); }
+  for (const p of pick.on ? ALL : players) { p.m.face(...faceFor(p)); if (p.m.wag) p.m.wag(rdt, p); const st = !pick.on && cine.on === 'close' && cine.star === p; p.m.fist(st ? !!CEL[cine.cel].fist : !pick.on && cine.on !== 'replay' && (state === 'point' || state === 'over') && pointWinner === p.team); p.m.racket.visible = !(st && CEL[cine.cel].bare); }
   if (!shot3 && !pick.on) recFrame();
   drawConf(rdt);
   shuttleG.position.set(vP.x, vP.y, vP.z);
@@ -2662,18 +2706,20 @@ const PKEEP = ['x', 'z', 'tx', 'tz', 'yaw', 'swing', 'ms', 'vx', 'vz', 'hop', 'r
 const pickYaw = () => Math.PI + pick.turn + (pick.drag || calm ? 0 : Math.sin(performance.now() / 1300) * 0.32);
 const faceImg = i => { const m = document.createElement('img'); m.alt = ''; m.draggable = false; if (FACES[i]) m.src = FACES[i]; return m; };
 function pickOpen(o) {   // two: 나와 파트너만 고른다 (온라인), go: 다 골랐을 때, back: 뒤로 갔을 때
-  Object.assign(pick, o, { on: true, turn: 0, joy: 0, drag: null, keep: players.map(p => { const k = {}; for (const n of PKEEP) k[n] = p[n]; return k; }) });
-  for (const id of ['menu', 'net', 'over']) if ($(id)) $(id).classList.add('hide'); $('pick').classList.remove('hide'); $('pick').classList.toggle('two', pick.two); $('pkGo').textContent = o.label;
+  Object.assign(pick, o, { on: true, turn: 0, joy: 0, drag: null, keep: ALL.map(p => { const k = {}; for (const n of PKEEP) k[n] = p[n]; return k; }) });
+  for (const id of [...SCREENS, 'over']) $(id).classList.add('hide'); $('pick').classList.remove('hide'); pick.ids = S.mode === 1 ? (pick.two ? [0] : [0, 2]) : pick.two ? [0, 1] : [0, 1, 2, 3]; $('pkTabs').style.gridTemplateColumns = 'repeat(' + pick.ids.length + ',1fr)';
+  for (const b of $('pkTabs').children) { const i = +b.dataset.i; b.style.display = pick.ids.includes(i) ? 'flex' : 'none'; b.lastElementChild.textContent = slotName(i); } $('pkGo').textContent = o.label;
   shuttleG.visible = shShadow.visible = false; pickSlot(P0); $('pkGrid').scrollTop = 0;
 }
 function pickClose(done) {
   pick.on = false; $('pick').classList.add('hide'); shuttleG.visible = shShadow.visible = true;
-  players.forEach((p, i) => { Object.assign(p, pick.keep[i]); p.m.root.visible = true; p.pose = p.bodyP = null; });
+  ALL.forEach((p, i) => { Object.assign(p, pick.keep[i]); p.m.root.visible = !p.off; p.pose = p.bodyP = null; });
   showMarks(!/close|replay/.test(cine.on)); cineFov(0); saveSettings(); (done ? pick.go : pick.back)();
 }
-const showMarks = v => { for (const p of players) { if (p.m.ring) p.m.ring.visible = v; if (p.m.mark) p.m.mark.visible = v; } };
+const slotName = i => S.mode === 1 && i === 2 ? '상대' : SLOTS[i];
+const showMarks = v => { for (const p of ALL) { if (p.m.ring) p.m.ring.visible = v; if (p.m.mark) p.m.mark.visible = v; } };
 function pickSlot(p) {   // 어느 선수의 캐릭터를 고를지
-  pick.p = p; pick.turn = 0; for (const q of players) q.m.root.visible = q === p;
+  pick.p = p; pick.turn = 0; for (const q of ALL) q.m.root.visible = q === p;
   Object.assign(p, { x: 0, z: -5.1, tx: 0, tz: -5.1, swing: null, ms: 0, vx: 0, vz: 0, hop: 0, rec: 0, dash: null, pose: null }); p.yaw = pickYaw(); showMarks(false); pickUI();
 }
 function pickWho(i) {   // 캐릭터를 누름
@@ -2681,7 +2727,7 @@ function pickWho(i) {   // 캐릭터를 누름
   pick.joy = 0.9; p.hop = 0.24; sndTap(); pickUI();
 }
 function pickUI() {
-  $('pkName').textContent = CAST[pick.p.who].name; $('pkWho').textContent = SLOTS[pick.p.id]; $('pkWho').className = 't' + pick.p.team;
+  $('pkName').textContent = CAST[pick.p.who].name; $('pkWho').textContent = slotName(pick.p.id); $('pkWho').className = 't' + pick.p.team;
   for (const b of $('pkTabs').children) { const i = +b.dataset.i, on = i === pick.p.id; b.setAttribute('aria-pressed', on); if (b.dataset.w !== String(S.who[i])) { b.dataset.w = S.who[i]; b.querySelector('img').replaceWith(faceImg(S.who[i])); } }
   for (const b of $('pkGrid').children) b.setAttribute('aria-pressed', +b.dataset.i === pick.p.who);
 }
@@ -2693,10 +2739,10 @@ function pickDraw(rdt) {
   const dx = ((box.left + box.width / 2) / W - 0.5) * h * a, dy = ((box.top + box.height / 2) / H - 0.5) * h, y = 1.03 + dy;
   camera.position.set(-dx, Math.max(0.35, y + 0.12), p.z + d); camera.lookAt(-dx, y, p.z); cineFov(f);
 }
-for (const [i, t] of SLOTS.entries()) { const b = document.createElement('button'), n = document.createElement('span'); b.dataset.i = i; b.className = 't' + (i >> 1) + (i > 1 ? ' cpu' : ''); n.textContent = t; b.append(faceImg(-1), n); b.addEventListener('click', () => { sndTap(); pickSlot(players[i]); }); $('pkTabs').append(b); }
+for (const [i, t] of SLOTS.entries()) { const b = document.createElement('button'), n = document.createElement('span'); b.dataset.i = i; b.className = 't' + (i >> 1) + (i > 1 ? ' cpu' : ''); n.textContent = t; b.append(faceImg(-1), n); b.addEventListener('click', () => { sndTap(); pickSlot(ALL[i]); }); $('pkTabs').append(b); }
 CAST.forEach((c, i) => { const b = document.createElement('button'), n = document.createElement('span'); b.dataset.i = i; n.textContent = c.name; b.append(faceImg(i), n); b.addEventListener('click', () => pickWho(i)); $('pkGrid').append(b); });
 $('pkRand').addEventListener('click', () => {   // 고를 수 있는 자리 모두를 서로 다른 캐릭터로
-  const all = CAST.map((c, i) => i); for (const p of players.slice(0, pick.two ? 2 : 4)) { const i = all.splice(Math.floor(Math.random() * all.length), 1)[0]; S.who[p.id] = i; dressAs(p, i); p.m.root.visible = p === pick.p; } showMarks(false); pickWho(S.who[pick.p.id]);
+  const all = CAST.map((c, i) => i); for (const p of pick.ids.map(i => ALL[i])) { const i = all.splice(Math.floor(Math.random() * all.length), 1)[0]; S.who[p.id] = i; dressAs(p, i); p.m.root.visible = p === pick.p; } showMarks(false); pickWho(S.who[pick.p.id]);
 });
 $('pkGo').addEventListener('click', () => pickClose(true)); $('pkBack').addEventListener('click', () => pickClose(false));
 {   // 빈 곳을 끌면 선수를 돌려 볼 수 있다
@@ -2707,11 +2753,12 @@ $('pkGo').addEventListener('click', () => pickClose(true)); $('pkBack').addEvent
 // ===== 온라인 대전 =====
 // 방을 만든 쪽(host)이 경기를 계산해 초당 30번 상황을 보내고, 들어온 쪽(guest)은 조작을 보내고 받은 상황을 0.1초 안팎 늦게 이어 그린다.
 // guest 화면은 코트를 180도 돌려 본다. 그래서 어느 쪽이든 '나'는 P0이고 아래쪽 코트에 있다.
+const NO_NET = false, NO_TEXT = '이 시험판에서는 화면만 볼 수 있어요. 친구와 하는 대전은 인터넷 주소나 앱에서 돼요.';
 const NET_V = 1, ROOM = 'bd3d-v' + NET_V + '-', PEER_JS = 'https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js';
 const ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
 const BTN = ['power', 'long', 'soft'], ST = ['serve', 'rally', 'point'];
 const r2 = v => Math.round(v * 100) / 100, r3 = v => Math.round(v * 1000) / 1000, num = (v, m) => Number.isFinite(v) ? clamp(v, -m, m) : 0, nowS = () => performance.now() / 1000;
-const far = id => players[((id | 0) + 2) % 4] || P0;   // 보낸 쪽의 선수 번호를 내 화면의 선수로
+const far = id => ALL[((id | 0) + 2) % 4] || P0;   // 보낸 쪽의 선수 번호를 내 화면의 선수로
 Object.assign(net, { key: Math.random().toString(36).slice(2), tok: '', code: '', peer: null, play: false, wait: false, now: 0, seen: 0, sent: 0, pingT: 0, rtt: 0, inN: 0, pressN: 0, dropT: 0, goT: 0, tries: 0, hold: {}, again: {}, snaps: [], evq: [], ds: [], base: 0, buf: 0.06, rT: 0, ball: null, me: { on: false, w: 0, h: [] } });
 function netSend(m) { if (net.link) net.link.send(m); }
 function netFast(m) { if (net.link) net.link.fast(m); }
@@ -2730,7 +2777,7 @@ function netSnap() {
   const c = P2.c, pl = state === 'rally' && plan, sw = w => [w.n, r3(w.t), w.imp, w.dur, w.act, w.type, r2(w.aim), r2(w.full), r2(w.h), w.jump ? 1 : 0, w.hit ? 1 : 0];
   if (net.now - c.mkT > 0.08) { c.mkT = net.now; c.mk = !(pl && !pl.done && pl.team === 1) || !!canTake(pl.hitter === P3 ? P2 : P3); }
   netFast({ t: 's', T: r3(net.now), v: paused ? 0 : r3(S.speed * (slow.t < SLOW.end ? slowRate() : 1)), n: net.pn, st: ST.indexOf(state), g: r3(rec.t), r: r3(rallyT + physAcc), b: netBall(),
-    p: players.map(p => [r3(p.x), r3(p.z), r2(p.vx), r2(p.vz), p.rec > 0 ? r2(p.rec) : 0, r2(p.recMax || 0), p.hop > 0 ? r2(p.hop) : 0, p.swing ? sw(p.swing) : 0, p.dash ? [r3(p.dash.t), r3(p.dash.dur), r2(p.dash.D), r3(p.dash.x), r3(p.dash.z)] : 0]),
+    p: ALL.map(p => [r3(p.x), r3(p.z), r2(p.vx), r2(p.vz), p.rec > 0 ? r2(p.rec) : 0, r2(p.recMax || 0), p.hop > 0 ? r2(p.hop) : 0, p.swing ? sw(p.swing) : 0, p.dash ? [r3(p.dash.t), r3(p.dash.dur), r2(p.dash.D), r3(p.dash.x), r3(p.dash.z)] : 0]),
     l: pl ? [pl.hitter.id, pl.team, r3(pl.t), r2(pl.pt.x), r2(pl.pt.y), r2(pl.pt.z), pl.hard || '', (pl.done ? 1 : 0) | (pl.leave ? 2 : 0) | (pl.out ? 4 : 0) | (pl.kill ? 8 : 0)] : 0, z: [rushed ? 1 : 0, netMan ? netMan.id : -1], c: [c.used, c.order ? 1 : 0, c.mk ? 1 : 0, c.ack, P2.dashCd > 0 ? r2(P2.dashCd) : 0] });
 }
 function netReady() {   // 두 사람 모두 득점 장면을 다 봤는가 (오래 걸리면 그냥 넘어간다)
@@ -2768,8 +2815,8 @@ function netPlay(rdt) {
   if (state !== 'rally' && state !== 'serve') { net.me.on = false; return; }
   const ok = s => s && s.n === net.pn && (s.st === 0 || s.st === 1), a = ok(A) ? A : ok(B) ? B : null; if (!a) { if (state === 'serve') holdShuttle(); return; }
   const b = a === A && ok(B) ? B : a, two = b !== a, dt = two ? 0 : clamp(T - a.T, -0.1, 0.25) * a.v, g = two ? lerp(a.g, b.g, k) : a.g + dt;
-  players.forEach((p, i) => {
-    const u = a.p[i], w = b.p[i], sa = u[7], sb = w[7]; let s = sa, t0 = a.g;
+  players.forEach(p => {
+    const u = a.p[p.id], w = b.p[p.id], sa = u[7], sb = w[7]; let s = sa, t0 = a.g;
     p.x = two ? lerp(u[0], w[0], k) : u[0] + u[2] * dt; p.z = two ? lerp(u[1], w[1], k) : u[1] + u[3] * dt; p.vx = lerp(u[2], w[2], k); p.vz = lerp(u[3], w[3], k); p.tx = p.x; p.tz = p.z;
     p.ms = Math.hypot(p.vx, p.vz); p.phase += gdt * (6 + p.ms * 2.6); p.rec = Math.max(0, u[4] - (g - a.g)); p.recMax = u[5] || 1; p.hop = Math.max(0, u[6] - (g - a.g));
     if (sb && (!sa || sa[0] !== sb[0]) && sb[1] - (b.g - g) >= 0) { s = sb; t0 = b.g; }
@@ -2807,7 +2854,7 @@ function netSelf(rdt, gdt) {   // 직접 이동: 내 선수는 응답을 기다�
 const inputMsg = () => ({ t: 'i', i: ++net.inN, c: r3(net.now), x: r2(joyIn.x), y: r2(joyIn.y), a: r2(aimX), k: keyAim, b: r2(btnAim), h: held ? 1 : 0, q: queued, n: net.pressN });
 function netPress() { net.pressN++; queueMicrotask(() => { const m = inputMsg(); netSend(m); netFast(m); }); }   // 누름은 잃어버리지 않게 양쪽 통로로 보낸다
 const EV = {   // host에서 일어난 일을 guest 화면에서 다시 보여 준다
-  start(o) { if (!(o.re && net.play)) gameReset(); net.play = true; },
+  start(o) { setMode(!!o.o); if (!(o.re && net.play)) gameReset(); net.play = true; },
   setup(o) {
     cineOff(); net.pn = o.n; net.wait = false; net.ball = null; score = [o.s[1] | 0, o.s[0] | 0]; servingTeam = o.v ? 0 : 1; gameOver = false; $('over').classList.add('hide');
     for (const t of [0, 1]) teams[t].court = { R: far(o.c[1 - t][0]), L: far(o.c[1 - t][1]) }; setupServe();
@@ -2837,7 +2884,7 @@ function netMsg(L, m) {
     if (m.t === 's') { if (net.guest) netTake(m); } else if (m.t === 'i') { if (net.host) netInput(m); } else if (m.t === 'ev') { if (net.guest) net.evq.push(m); }
     else if (m.t === 'pg') netFast({ t: 'pp', c: m.c }); else if (m.t === 'pp') { net.rtt = net.rtt ? lerp(net.rtt, nowS() - m.c, 0.3) : nowS() - m.c; $('ping').textContent = (L.relay ? '느린 중계 ' : L.turn ? '중계 ' : '연결 ') + Math.max(1, Math.round(net.rtt * 1000)) + 'ms'; $('ping').className = net.rtt > 0.2 ? 'bad' : ''; }
     else if (m.t === 'hi') netBegin(false, m); else if (m.t === 'no') netEnd(m.w === 'full' ? '이미 두 명이 하고 있는 방이에요.' : '서로 게임 버전이 달라요. 두 사람 모두 새 버전으로 다시 열어 주세요.');
-    else if (m.t === 'cfg') { net.da = !!m.da; if (net.host) Object.assign(P2.c, { autoMove: !!m.am, autoShot: !!m.as }); else netSpd(m.sp); net.cel = CEL[m.cel] ? m.cel : 1; [P2, P3].forEach((p, i) => dressAs(p, Array.isArray(m.ch) && CAST[m.ch[i]] ? m.ch[i] : p.id)); showMarks(!/close|replay/.test(cine.on)); }
+    else if (m.t === 'cfg') { net.da = !!m.da; net.si = !!m.si; net.cfg = true; if (net.host) Object.assign(P2.c, { autoMove: !!m.am, autoShot: !!m.as }); else netSpd(m.sp); net.cel = CEL[m.cel] ? m.cel : 1; [P2, P3].forEach((p, i) => dressAs(p, Array.isArray(m.ch) && CAST[m.ch[i]] ? m.ch[i] : p.id)); showMarks(!/close|replay/.test(cine.on)); }
     else if (m.t === 'serve') { if (net.host && state === 'serve' && server === P2 && SPEC[m.k] && (m.k === 'sserve' || m.k === 'lserve')) { P2.c.aimX = -num(m.a, 1); doServe(m.k); } }
     else if (m.t === 'dash') { if (net.host && net.da && !paused) dashGo(P2, -num(m.x, 1), -num(m.y, 1)); }
     else if (m.t === 'mate') { if (net.host && !paused && (state === 'rally' || state === 'serve')) mateCall(P2); }
@@ -2873,7 +2920,7 @@ document.addEventListener('visibilitychange', () => { netHold('hide', document.h
 window.addEventListener('pagehide', e => { if (net.on && !e.persisted) netSend({ t: 'bye' }); });
 
 // ----- 시작 · 끝 -----
-const netCfg = () => netSend({ t: 'cfg', am: S.autoMove, as: S.autoShot, cel: S.cel, sp: S.speed, da: 1, ch: S.who.slice(0, 2) });
+const netCfg = () => netSend({ t: 'cfg', am: S.autoMove, as: S.autoShot, cel: S.cel, sp: S.speed, da: 1, si: 1, ch: S.who.slice(0, 2) });
 const SPD = { 0.5: '느림', 0.65: '보통', 0.85: '빠름', 1: '실제' };
 function netSpd(v) {   // guest: 방을 만든 쪽이 고른 게임 속도를 알려 준다 (실제 빠르기는 상황에 함께 실려 온다)
   const t = SPD[v]; if (!t || t === net.spd) return; const first = !net.spd; net.spd = t; $('spdNote').textContent = t + ' · 방을 만든 친구가 정해요';
@@ -2884,16 +2931,19 @@ function netBegin(host) {   // 처음 이어졌을 때와 끊겼다 다시 이�
   if (first) { Object.assign(net, { play: false, games: 0, pn: 0, ready: 0, doneP: -1, pressN: 0, hold: {}, again: {}, rtt: 0, goT: 0, spd: '', spdNew: false }); P2.name = '상대'; P3.name = '상대 파트너'; document.body.classList.add('online'); document.body.classList.toggle('guest', !host); }
   if (host) {
     if (first) { P2.isHuman = true; P2.c = remoteCtl(); humans = [P0, P2]; } else { P2.c.i = 0; P2.c.n = P2.c.used = 0; }
-    netSend({ t: 'hi' }); if (first) setTimeout(() => { if (net.host && !net.play) { net.play = true; startGame(); } }, 1500);
-    else if (net.play) { net.ev('start', { re: 1 }); if (state === 'over' || gameOver) { if (state !== 'over') { cineOff(); showOver(); } } else { cineOff(); setupServe(); } }   // 끊긴 랠리는 처음부터 다시 한다
+    netSend({ t: 'hi' }); if (first) { let n = 0; const go = () => {   // 단식은 두 사람 모두 단식을 아는 버전이어야 한다
+      if (!net.host || net.play) return; if (S.mode === 1 && !net.si) { if (net.cfg || ++n > 8) netEnd('상대의 게임이 예전 버전이라 단식을 할 수 없어요. 두 사람 모두 새 버전으로 다시 열어 주세요.'); else setTimeout(go, 500); return; }
+      net.play = true; startGame();
+    }; setTimeout(go, 1500); }
+    else if (net.play) { net.ev('start', { re: 1, o: one ? 1 : 0 }); if (state === 'over' || gameOver) { if (state !== 'over') { cineOff(); showOver(); } } else { cineOff(); setupServe(); } }   // 끊긴 랠리는 처음부터 다시 한다
   } else net.pressN = 0;
   netCfg(); netHold('link', 0); if (net.hold.peer) netHold('peer', 0); if (first) netUI('done', '이어졌어요! 곧 시작해요.');
 }
 function netEnd(text) {
   const was = net.on, L = net.link, P = net.peer, R = net.relay; clearTimeout(net.timer); clearTimeout(net.timer2); if (L && text !== '상대가 나갔어요.') L.send({ t: 'bye' }); setTimeout(() => { if (L) L.close(); if (R) R.close(); if (P) P.destroy(); }, 300);
-  Object.assign(net, { on: false, da: false, host: false, guest: false, play: false, link: null, peer: null, relay: null, run: null, dial: null, back: null, via: false, joining: false, wait: false, hold: {}, again: {}, goT: 0, code: '' });
+  Object.assign(net, { on: false, da: false, si: false, cfg: false, host: false, guest: false, play: false, link: null, peer: null, relay: null, run: null, dial: null, back: null, via: false, joining: false, wait: false, hold: {}, again: {}, goT: 0, code: '' });
   humans = [P0]; P2.isHuman = false; P2.c = null; P2.name = '상대 A'; P3.name = '상대 B'; dressAs(P2, S.who[2]); dressAs(P3, S.who[3]); document.body.classList.remove('online', 'guest'); $('hold').classList.add('hide'); $('ping').textContent = '';
-  if (was) { cineOff(); score = [0, 0]; servingTeam = 0; gameOver = false; pointWinner = -1; teams[0].court = { R: P0, L: P1 }; teams[1].court = { R: P2, L: P3 }; setupServe(); state = 'menu'; started = paused = false; $('over').classList.add('hide'); $('net').classList.add('hide'); openMenu(false); $('menuNote').textContent = text || ''; }
+  if (was) { cineOff(); score = [0, 0]; servingTeam = 0; gameOver = false; pointWinner = -1; setMode(false); courts(); setupServe(); state = 'menu'; started = paused = false; $('over').classList.add('hide'); openMenu(false); $('menuNote').textContent = text || ''; }
   else netUI('pick', text || '');
 }
 function netDrop(L) {
@@ -2999,17 +3049,17 @@ function netDial() {   // 들어가기와 다시 잇기: 먼저 직접(안 되�
   P.on('error', e => { if (P === net.peer) miss(e.type === 'peer-unavailable' ? 'none' : e.type); });
 }
 function netUI(step, text) {
-  $('netWho').style.display = step === 'pick' ? '' : 'none'; if (step === 'pick') { const w = $('netWho'); w.textContent = ''; for (const i of S.who.slice(0, 2)) w.append(faceImg(i)); w.append('캐릭터 바꾸기'); w.title = '나 ' + CAST[S.who[0]].name + ' · 파트너 ' + CAST[S.who[1]].name; }
+  $('netWho').style.display = step === 'pick' ? '' : 'none'; if (step === 'pick') { const w = $('netWho'); w.textContent = ''; for (const i of S.who.slice(0, S.mode === 1 ? 1 : 2)) w.append(faceImg(i)); w.append('캐릭터'); w.title = '나 ' + CAST[S.who[0]].name + (S.mode === 1 ? '' : ' · 파트너 ' + CAST[S.who[1]].name); }
   $('netPick').style.display = step === 'pick' ? '' : 'none'; $('netRoom').style.display = step === 'room' ? '' : 'none'; $('netStat').textContent = text || '';
-  if (step === 'room') { $('roomCode').textContent = net.code.slice(0, 3) + ' ' + net.code.slice(3); $('shareBtn').style.display = window.App || /^http/.test(location.protocol) ? '' : 'none'; $('shareBtn').textContent = window.App ? '방 번호 보내기' : '초대 링크 보내기'; $('netRule').textContent = S.target + '점 경기 · 게임 속도 ' + (SPD[S.speed] || ''); }
+  if (step === 'room') { $('roomCode').textContent = net.code.slice(0, 3) + ' ' + net.code.slice(3); $('shareBtn').style.display = window.App || /^http/.test(location.protocol) ? '' : 'none'; $('shareBtn').textContent = window.App ? '방 번호 보내기' : '초대 링크 보내기'; $('netRule').textContent = (S.mode === 1 ? '단식 · ' : '복식 · ') + S.target + '점 경기 · 게임 속도 ' + (SPD[S.speed] || ''); }
   $('netBack').style.display = step === 'done' ? 'none' : ''; $('netBack').textContent = step === 'pick' ? '뒤로' : '취소';
 }
-$('netBtn').addEventListener('click', () => { $('menu').classList.add('hide'); $('net').classList.remove('hide'); $('menuNote').textContent = ''; netUI('pick'); });
-$('netBack').addEventListener('click', () => { const pick = $('netPick').style.display !== 'none'; net.run = null; if (!pick) { netEnd(); return; } $('net').classList.add('hide'); openMenu(started && state !== 'over'); });
+$('netBtn').addEventListener('click', () => { show('net'); netUI('pick'); });
+$('netBack').addEventListener('click', () => { const pick = $('netPick').style.display !== 'none'; net.run = null; if (!pick) { netEnd(); return; } show('menu'); });
 window.addEventListener('resize', () => { if (document.activeElement === $('codeIn')) $('codeIn').scrollIntoView({ block: 'center' }); });   // 휴대폰 키보드에 가리지 않게
-$('hostBtn').addEventListener('click', () => netOpen());
-{ const back = () => { $('net').classList.remove('hide'); netUI('pick'); }; $('netWho').addEventListener('click', () => pickOpen({ two: true, label: '이 캐릭터로 하기', go: back, back })); }
-$('joinForm').addEventListener('submit', e => { e.preventDefault(); $('codeIn').blur(); netJoin($('codeIn').value); });
+$('hostBtn').addEventListener('click', () => { if (NO_NET) $('netStat').textContent = NO_TEXT; else netOpen(); });
+{ const back = () => { show('net'); netUI('pick'); }; $('netWho').addEventListener('click', () => pickOpen({ two: true, label: '이 캐릭터로 하기', go: back, back })); }
+$('joinForm').addEventListener('submit', e => { e.preventDefault(); $('codeIn').blur(); if (NO_NET) $('netStat').textContent = NO_TEXT; else netJoin($('codeIn').value); });
 $('shareBtn').addEventListener('click', async () => {
   if (window.App) { window.App.share('배드민턴 한 판 해요! 게임에서 "온라인 대전"을 누르고 방 번호 ' + net.code + '을 넣어 주세요.'); return; }   // 안드로이드 앱
   const url = location.href.split('#')[0] + '#' + net.code; try { if (navigator.share) await navigator.share({ title: document.title, text: '배드민턴 한 판 해요!', url }); else { await navigator.clipboard.writeText(url); $('shareBtn').textContent = '복사했어요'; setTimeout(() => { $('shareBtn').textContent = '초대 링크 보내기'; }, 1500); } } catch (e) {}
@@ -3024,30 +3074,35 @@ for (const seg of document.querySelectorAll('.seg')) {
     for (const q of document.querySelectorAll('.seg[data-k=' + k + ']')) for (const x of q.children) x.classList.toggle('on', x.dataset.v === b.dataset.v);
     if (k === 'autoMove' || k === 'autoShot') S[k] = v === 1; else S[k] = v;
     if (k === 'gfx') applyGfx();
-    if (k === 'diff') { P2.prof = P3.prof = DIFF[S.diff]; }
+    if (k === 'mode') { modeUI(); if (seg.closest('#net')) netUI('pick'); }
     saveSettings(); lastBtnKey = ''; if (net.on) netCfg();
   });
 }
 function startGame() {
-  P0.prof = HUMAN; P1.prof = PARTNER; if (net.on) { P2.prof = HUMAN; P3.prof = PARTNER; } else P2.prof = P3.prof = DIFF[S.diff];
+  goal = S.target; lv = S.diff; setMode(S.mode === 1);
+  P0.prof = HUMAN; if (net.on) { P2.prof = HUMAN; P1.prof = P3.prof = DIFF[lv]; } else { P1.prof = PARTNER; P2.prof = P3.prof = DIFF[lv]; }
   servingTeam = net.on ? net.games++ % 2 : 0;
-  teams[0].court = { R: P0, L: P1 }; teams[1].court = { R: P2, L: P3 };
-  gameReset(); net.ev('start', {}); setupServe();
+  courts();
+  gameReset(); net.ev('start', { o: one ? 1 : 0 }); setupServe();
 }
 function gameReset() {
   score = [0, 0]; longest = 0; soft[0] = soft[1] = 0; gameOver = false; statReset();
   started = true; paused = false; cineOff();
-  for (const id of ['menu', 'over', 'net']) $(id).classList.add('hide'); lastBtnKey = '';
+  show(''); lastBtnKey = '';
 }
-$('startBtn').addEventListener('click', () => { const more = $('resumeBtn').style.display === 'block'; pickOpen({ two: false, label: '경기 시작', go: startGame, back: () => openMenu(more) }); });
+const SCREENS = ['menu', 'setup', 'pause', 'conf', 'net'];
+const live = () => started && paused && !net.on && !/menu|over/.test(state), modeUI = () => document.body.classList.toggle('m1', S.mode === 1);
+function show(id) {   // 화면 하나만 띄운다. menu 첫 화면, setup 싱글모드, pause 일시정지, conf 설정, net 온라인
+  for (const k of SCREENS) $(k).classList.toggle('hide', k !== id); $('over').classList.add('hide'); if (id !== 'menu') $('menuNote').textContent = ''; $('homeRes').style.display = live() ? '' : 'none'; const c = id && $(id).firstElementChild; if (c) c.scrollTop = 0;
+}
+$('soloBtn').addEventListener('click', () => show('setup')); $('setupBack').addEventListener('click', () => show('menu')); $('homeBtn').addEventListener('click', () => show('menu'));
+let confFrom = 'menu'; for (const [b, k] of [['confBtn', 'menu'], ['pauseConf', 'pause']]) $(b).addEventListener('click', () => { confFrom = k; show('conf'); }); $('confBack').addEventListener('click', () => show(confFrom));
+function netTab(h) { $('net').classList.toggle('host', h); $('tabHost').setAttribute('aria-pressed', h); $('tabJoin').setAttribute('aria-pressed', !h); } netTab(true); $('tabHost').addEventListener('click', () => netTab(true)); $('tabJoin').addEventListener('click', () => netTab(false));
+$('startBtn').addEventListener('click', () => pickOpen({ two: false, label: '경기 시작', go: startGame, back: () => show('setup') }));
 $('againBtn').addEventListener('click', () => { if (!net.on) startGame(); else if (!net.again.me) { net.again.me = true; netSend({ t: 'again' }); netAgainUI(); } });
-$('setBtn').addEventListener('click', () => { if (net.on) { netEnd(); return; } $('over').classList.add('hide'); openMenu(false); });
-$('resumeBtn').addEventListener('click', () => { $('menu').classList.add('hide'); if (net.on) netHold('menu', 0); else paused = false; });
-function openMenu(canResume) {
-  $('resumeBtn').style.display = canResume ? 'block' : 'none';
-  $('startBtn').textContent = canResume ? '새 경기 시작' : '경기 시작';
-  $('menu').classList.remove('hide');
-}
+$('setBtn').addEventListener('click', () => { if (net.on) { netEnd(); return; } show('setup'); });
+for (const id of ['resumeBtn', 'homeRes']) $(id).addEventListener('click', () => { show(''); if (net.on) netHold('menu', 0); else paused = false; });
+function openMenu(playing) { show(playing ? 'pause' : 'menu'); }
 $('pauseBtn').addEventListener('click', () => { if (!started || state === 'over') return; paused = true; openMenu(true); netHold('menu', 1); });
 const root = document.documentElement;
 if (root.requestFullscreen) {
@@ -3067,7 +3122,7 @@ function loadSettings() {
     }
   } catch (e) {}
 }
-loadSettings(); applyGfx();
+loadSettings(); if (S.mode !== 1) S.mode = 2; modeUI(); $('homeRes').style.display = 'none'; applyGfx();
 if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ S }));
 
 // 시작 화면용 배치
