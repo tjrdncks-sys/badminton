@@ -1766,21 +1766,27 @@ const ACT = {
   sj: { imp: 0.22, hold: 0.32, dur: 0.66, rec: 0.7, slow: 0.6, rev: 0.25, note: '옆으로 점프' },
   reach: { imp: 0.18, hold: 0.36, dur: 0.7, rec: 0.6, slow: 0.6, rev: 0.25, note: '겨우 닿음' },
   dive: { imp: 0.2, hold: 0.68, dur: 1.15, rec: 1.15, slow: 0.45, rev: 0.2, note: '슬라이딩' },
+  bc: { imp: 0.25, hold: 0.33, dur: 0.72, rec: 0.6, slow: 0.6, rev: 0.3 },   // 밀린 백핸드: 네트를 등지고 팔꿈치부터 휘두른다
+  bd: { imp: 0.17, hold: 0.23, dur: 0.46, rec: 0 },                            // 백핸드 드라이브: 자세가 무너지지 않아 복귀는 그대로다
 };
+const BH = { deep: 2.8, back: -0.5, lat: 0.12, side: 0.3, near: 1.6 };   // 백핸드 조건: 코트 깊이, 물러나는 빠르기, 높은 공과 옆 공이 왼쪽으로 치우친 거리, 네트에서 떨어진 거리
+const bhReach = w => w.full > 0.45 && w.full < 2.6 && w.h >= 0.8;   // 왼쪽 공에 겨우 닿을 때도 백핸드로 뻗는다
 const SJ_LAT = 0.65, REACH_D = 1.1, DIVE_D = 1.4;
 // 스윙 진행도 0~1. 임팩트는 늘 0.38
 const swF = w => { const i = w.imp; return clamp(w.t < i ? 0.38 * w.t / i : 0.38 + 0.62 * (w.t - i) / (w.dur - i), 0, 1); };
 // 칠 순간(rem초 뒤)에 공이 몸에서 얼마나 먼지 보고 동작을 고른다
 function chooseAct(pl, p, q, rem) {
   if (pl && pl.kill) return '';
-  const dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz), go = rem * 0.8;
+  const dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz), go = rem * 0.8, bh = -dx * side(p.team);   // bh: 공이 백핸드 쪽(왼쪽)으로 치우친 거리
   if (q.y >= 1.95) {
+    // 백핸드 쪽 뒤로 밀리며 스매시가 아닌 공을 칠 때. 스매시는 라운드 스윙으로 친다
+    if (bh > BH.lat && Math.abs(q.z) > BH.deep && !hopping(p) && !(pl && pl.shot === 'smash') && ((q.z - p.z) * side(p.team) > 0.1 || p.fwd < BH.back || bh > SJ_LAT)) return 'bc';
     const lat = Math.abs(dx) - Math.max(0, Math.sign(dx) * p.vx) * go;
     if (lat > SJ_LAT && lat > Math.abs(dz) * 0.8) return 'sj';
     return (Math.abs(q.z) >= NET_KILL || q.y >= 2.2) && pl && pl.shot === 'smash' && q.y >= 2.0 && !(p.rec > 0.15) && p.fwd > -2.2 ? 'js' : '';
   }
   const far = d - (d > 0 ? Math.max(0, (p.vx * dx + p.vz * dz) / d) : 0) * go;
-  const ln = p.prof.len || 0; return far > DIVE_D + ln && q.y < 1.35 ? 'dive' : far > REACH_D + ln ? 'reach' : '';
+  const ln = p.prof.len || 0; return far > DIVE_D + ln && q.y < 1.35 ? 'dive' : far > REACH_D + ln ? 'reach' : bh > BH.side && q.y >= 1 && Math.abs(q.z) > BH.near ? 'bd' : '';
 }
 // 칠 시점이 다가오면 동작마다 알맞은 때에 스윙을 시작한다
 function prepAct(pl) {
@@ -1801,7 +1807,7 @@ function strike(p, from, shot) {
   let w = p.swing;
   if (!w || w.hit) { startSwing(p, swingType(from.y), from.y, chooseAct({ shot, kill: plan && plan.kill }, p, from, 0)); w = p.swing; }
   w.t = w.imp; w.hit = true; w.h = from.y;
-  let A = ACT[w.act]; if (!A) return ''; const T = p.prof, k = w.act === 'js' || w.act === 'sj' ? T.jump : T.up; if (k || T.turn) A = Object.assign({}, A, { rec: A.rec * (k || 1), slow: Math.min(1, A.slow + (T.turn || 0)), rev: Math.min(1, A.rev + (T.turn || 0)) });
+  let A = ACT[w.act]; if (!A || !A.rec) return ''; const T = p.prof, k = w.act === 'js' || w.act === 'sj' ? T.jump : T.up; if (k || T.turn) A = Object.assign({}, A, { rec: A.rec * (k || 1), slow: Math.min(1, A.slow + (T.turn || 0)), rev: Math.min(1, A.rev + (T.turn || 0)) });
   const dx = from.x - p.x, dz = from.z - p.z, d = Math.hypot(dx, dz) || 1;
   p.rec = p.recMax = A.rec; p.recAct = A;
   if (w.act === 'js') { p.rdx = 0; p.rdz = -side(p.team); } else if (w.act === 'sj') { p.rdx = Math.sign(dx); p.rdz = 0; } else { p.rdx = dx / d; p.rdz = dz / d; }
@@ -1891,7 +1897,7 @@ function execHit(p, shot) {
   if (p.isHuman) soft[p.team] = SOFT[shot] ? soft[p.team] + 1 : 0;
   const how = strike(p, from, shot), jump = p.swing.act === 'js' && shot === 'smash';
   const kmh = Math.round(sol.speed * f * 3.6), mega = shot === 'smash' && kmh >= SLOW_KMH && !(prof.gun && gunHit), note = how || (pw && pw.note) || '';
-  const title = (crossed ? '대각 ' : line ? '직선 ' : '') + (jump ? '점프 ' : '') + (pw && pw.tag === 'strong' ? '강스매시' : SHOTS[shot].name);
+  const title = (crossed ? '대각 ' : line ? '직선 ' : '') + (p.swing.act === 'bc' || p.swing.act === 'bd' || p.swing.act === 'reach' && bhReach(p.swing) ? '백핸드 ' : '') + (jump ? '점프 ' : '') + (pw && pw.tag === 'strong' ? '강스매시' : SHOTS[shot].name);
   if (prof.gun && mega) gunHit = true;   // 칠 때마다 느려지면 경기가 끊기니 랠리마다 한 번만
   hitShow(p, shot, from, title, kmh, note, mega);
   net.ev('hit', { p: p.id, s: shot, f: [from.x, from.y, from.z], b: netBall(), h: title, k: kmh, w: note, m: mega, c: rallyCount, x: [crossed, svRet, flatLift, fumble], g: smashTag });
@@ -2564,8 +2570,21 @@ function drawPlayer(p, rdt) {
     } else if (sw.act === 'reach') {   // 겨우 닿기: 다리를 앞뒤로 끝까지 찢고 팔을 쭉 뻗는다
       by = clamp(sw.full, -1.5, 1.5) * E; lean = lerp(lean, 0.95, E); legYaw *= 1 - E; const to = armTo(0.85, 0.95);
       ax = K(0.55, to - 0.35, to, to + 0.35, 0.55); ay = K(-0.1, -0.2, 0, 0.15, -0.1); ae = K(1.35, 0.5, 0.03, 0.08, 1.35); wr = K(0.25, 0.4, 0, -0.35, 0.25);
+      if (bhReach(sw)) { ay = K(-0.1, 1.05, 0.12, -0.6, -0.1); ae = K(1.35, 1.7, 0.04, 0.2, 1.35); ax = K(0.55, to - 0.1, to, to + 0.1, 0.55); twist = K(0, 0.5, 0.08, -0.3, 0); by *= 0.85; }
       lx = K(0.5, -0.5, -0.9, -0.7, 0.5); le = K(1.25, 0.3, 0.15, 0.3, 1.25); lz = K(-0.3, -0.7, -0.9, -0.7, -0.3);
       hr = lerp(hr, 1.4, E); kr = lerp(kr, 1.25, E); hl = lerp(hl, -0.95, E); kl = lerp(kl, 0.3, E);
+    } else if (sw.act === 'bc') {   // 백핸드 클리어: 공 쪽으로 돌아서 네트를 등지고, 팔꿈치를 높이 든 채 채찍처럼 뻗는다
+      by = (clamp(sw.full, 1.2, 2.3) + 0.75) * E; legYaw *= 1 - E; const to = clamp(Math.PI / 2 + Math.atan2(sw.h - 1.42, 0.5), 2.2, 2.95);
+      ax = K(0.55, 2.0, to, to - 0.3, 0.55); ay = K(-0.1, 0.95, 0.1, -0.45, -0.1); ae = K(1.35, 2.35, 0.05, 0.45, 1.35); wr = K(0.25, 0.75, 0, -0.4, 0.25); az = K(0.16, 0.1, 0.2, 0.35, 0.16);
+      lx = K(0.5, 0.7, 0.1, -0.2, 0.5); le = K(1.25, 1.5, 0.9, 0.7, 1.25); lz = K(-0.3, -0.25, -0.6, -0.7, -0.3);
+      twist = K(0, 0.55, -0.05, -0.35, 0); lean = K(lean, 0.25, -0.14, 0.02, lean); roll = 0.12 * E;
+      hr = lerp(hr, 0.8, E); kr = lerp(kr, 0.65, E); hl = lerp(hl, -0.42, E); kl = lerp(kl, 0.3, E);
+    } else if (sw.act === 'bd') {   // 백핸드 드라이브: 옆으로 돌아 라켓을 왼쪽 어깨까지 당겼다가 팔꿈치를 앞세워 휘두른다
+      const a = clamp(sw.full, 0.4, 1.7), to = clamp(Math.PI / 2 + Math.atan2(sw.h - 1.15, 0.8), 1.1, 2.3); by = a * 0.7 * E; legYaw *= 1 - E;
+      ax = K(0.55, 1.45, to, to + 0.15, 0.55); ay = K(-0.1, 1.25, a * 0.3, -0.75, -0.1); ae = K(1.35, 2.0, 0.06, 0.3, 1.35); wr = K(0.25, 0.7, 0, -0.45, 0.25);
+      lx = K(0.5, 0.9, -0.35, -0.6, 0.5); le = K(1.25, 1.4, 0.4, 0.5, 1.25); lz = K(-0.3, -0.2, -0.8, -0.9, -0.3);
+      twist = K(0, 0.65, 0.05, -0.4, 0); lean = K(lean, 0.3, 0.22, 0.16, lean);
+      hr = lerp(hr, 1.0, E); kr = lerp(kr, 1.0, E); hl = lerp(hl, -0.45, E); kl = lerp(kl, 0.4, E);
     } else {   // 슬라이딩: 몸을 던져 바닥에 미끄러지며 친다
       by = clamp(sw.full, -1.6, 1.6) * E; pit = 1.12 * E; drop = E; lean = lerp(lean, 0.2, E); legYaw *= 1 - E; const to = armTo(0.42, 1.32);
       ax = K(0.55, to - 0.3, to, to + 0.2, 0.55); ay = -0.1 * (1 - E); ae = K(1.35, 0.5, 0.03, 0.15, 1.35); wr = K(0.25, 0.4, 0, -0.3, 0.25);
